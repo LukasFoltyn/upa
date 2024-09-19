@@ -1,0 +1,18 @@
+Tým xfolty17:
+  David Mihola (xmihol00)
+  Lukáš Foltyn (xfolty17)
+
+URL a název e-shopu:
+  https://www.autoscout24.com/ 
+  AutoScout24
+
+Význam sloupců ve výstupu TSV:
+  url - odkaz na dané auto
+  model - název auta
+  price - cena auta
+  fuel type - typ pohonné hmoty 
+  gearbox - typ převodovky
+  power - výkon auta
+  mielage - kolik má auto najeto
+  first registration - datum kdy bylo auto poprvé registrováno (formát - MM/YYYY)
+   
