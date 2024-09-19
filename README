@@ -13,6 +13,6 @@ Význam sloupců ve výstupu TSV:
   fuel type - typ pohonné hmoty 
   gearbox - typ převodovky
   power - výkon auta
-  mielage - kolik má auto najeto
+  mileage - kolik má auto najeto
   first registration - datum kdy bylo auto poprvé registrováno (formát - MM/YYYY)
    
