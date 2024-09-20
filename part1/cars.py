@@ -92,5 +92,4 @@ if __name__ == "__main__":
             
         df.loc[len(df)] = row
 
-    print(df.to_csv(index=False, sep='\t', header=False))
-
+    print(df.to_csv(index=False, sep='\t', header=False), end='')
