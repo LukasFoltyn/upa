@@ -7,13 +7,16 @@ URL a název e-shopu:
   AutoScout24
 
 Význam sloupců ve výstupu TSV (zleva doprava):
-  url - odkaz na dané auto
-  model - název auta
-  price - cena auta
-  fuel type - typ pohonné hmoty 
-  gearbox - typ převodovky
-  power - výkon auta
-  mileage - kolik má auto najeto
-  first registration - datum kdy bylo auto poprvé registrováno (formát - MM/YYYY)
-  color - barva auta
-   
+  url                - odkaz na dané auto
+  model              - název auta (ponecháno i upřesnění modelu)
+  price              - cena auta
+  fuel type          - typ pohonné hmoty 
+  gearbox            - typ převodovky
+  power              - výkon auta
+  mileage            - kolik má auto najeto v km
+  first registration - datum kdy bylo auto poprvé registrováno (formát MM/YYYY)
+  color              - barva auta
+  location           - adresa prodejce auta 
+
+Poznámky:
+  Skripty pro vygenerování data.tsv byly naposledy spuštěny a otestovány na serveru merlin.fit.vutbr.cz dne 21. 9. 2024.
