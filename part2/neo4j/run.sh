@@ -9,7 +9,7 @@ mestske_obvody_geojson=$(unzip mestske_obvody.zip | grep inflating | cut -d ' ' 
 mestske_casti_geojson=$(unzip mestke_casti.zip | grep inflating | cut -d ' ' -f 4)
 
 # raname one attribure - MEST_CAST to NAZEV
-gsed -i 's/MEST_CAST/NAZEV/g' $mestske_casti_geojson
+sed -i 's/MEST_CAST/NAZEV/g' $mestske_casti_geojson
 
 # process the geojson files with python scripts
 python3 neighbours.py -f $mestske_obvody_geojson -o mestske_obvody.csv

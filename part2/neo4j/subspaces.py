@@ -18,10 +18,6 @@ def subspaces(geojson_parent_space, geojson_subspaces, out_csv):
   # buffer the parent space (allow a precision mistake in coordinates - 100 meters)
   parent_space['geometry'] = parent_space['geometry'].buffer(100) 
 
-  # change the coordinate system back to WGS84
-  parent_space = parent_space.to_crs("EPSG:4326")
-  subspaces = subspaces.to_crs("EPSG:4326")
-
   # spatial join
   gdf = gpd.sjoin(parent_space, subspaces, how="left", predicate="contains")
 
