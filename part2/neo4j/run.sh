@@ -1,14 +1,14 @@
 #!/bin/bash
 
-# # download the datasets
+# download the datasets
 curl -s -o mestske_obvody.zip http://mapy.ostrava.cz/opendata/data/opendata/obvody_WGS84_gjson.zip
 curl -s -o mestke_casti.zip http://mapy.ostrava.cz/opendata/data/opendata/mestske_casti_WGS84_gjson.zip
 
-# unzip the datasets and obtaine the geojson file names
+# unzip the datasets and obtain the geojson file names
 mestske_obvody_geojson=$(unzip mestske_obvody.zip | grep inflating | cut -d ' ' -f 4)
 mestske_casti_geojson=$(unzip mestke_casti.zip | grep inflating | cut -d ' ' -f 4)
 
-# raname one attribure - MEST_CAST to NAZEV
+# rename one attribute - MEST_CAST to NAZEV
 sed -i 's/MEST_CAST/NAZEV/g' $mestske_casti_geojson
 
 # process the geojson files with python scripts
