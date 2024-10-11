@@ -1,8 +1,13 @@
 import argparse
 import sys
-import pandas as pd
+try:
+    import pandas as pd # does not work on Merlin
+    pandas_imported = True
+except:
+    pandas_imported = False
 import re
-import urllib.request
+import requests
+import subprocess
 
 def clean_match(text):
     replaced = re.sub(r'<[^>]*>', ' ', text, re.DOTALL) # remove HTML tags
@@ -68,15 +73,26 @@ if __name__ == "__main__":
 
     # header of the TSV output
     columns = ["url", "model", "price", "fuel type", "gearbox", "power", "mileage", "first registration", "color", "location"]
-    df = pd.DataFrame(columns=columns) # use data frame to store the extracted tabular data
+    if pandas_imported:
+        df = pd.DataFrame(columns=columns) # use data frame to store the extracted tabular data
+    else:
+        rows = []
 
     for url in args.urls:
+        # lets use super defensive strategy to fetch the URL, Merlin is not very reliable, python libraries do not work there
         try:
-            response = urllib.request.urlopen(url)
-            html_content = response.read().decode('utf-8') # read the raw HTML content
+            response = requests.get(url) # fetch the URL
+            html_content = response.content.decode() # read the raw HTML content
         except:
-            print(f"WARNING: Unable to fetch URL: {url}", file=sys.stderr)
-            html_content = "" # set the content to empty string in case of network error
+            try:
+                response = subprocess.run(["curl", url], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                if response.returncode != 0:
+                    raise Exception("curl failed")
+                else:
+                    html_content = response.stdout.decode() # read the raw HTML content
+            except:
+                print(f"WARNING: Unable to fetch URL: {url}", file=sys.stderr)
+                html_content = "" # set the content to empty string in case of network error
         
         row = {"url": url}
         for dict_entry in REGEXES.values(): # iterate over dictionary entries
@@ -93,8 +109,17 @@ if __name__ == "__main__":
                 else:
                     row[subregex["column"]] = None
                     print(f"WARNING: Unable to extract {subregex['column']} from {url}", file=sys.stderr)
-            
-        df.loc[len(df)] = row # append the row to the data frame
+
+        if pandas_imported:            
+            df.loc[len(df)] = row # append the row to the data frame - does not work on Merlin
+        else:
+            rows.append(row)
     
     # print the data frame as TSV
-    print(df.to_csv(index=False, sep='\t', header=args.header), end='')
+    if pandas_imported:
+        print(df.to_csv(index=False, sep='\t', header=args.header), end='')
+    else:
+        if args.header:
+            print('\t'.join(columns))
+        for row in rows:
+            print('\t'.join([str(row[column]) for column in columns]))
