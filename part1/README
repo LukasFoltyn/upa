@@ -19,4 +19,6 @@ Význam sloupců ve výstupu TSV (zleva doprava):
   location           - adresa prodejce auta 
 
 Poznámky:
-  Skripty pro vygenerování data.tsv byly naposledy spuštěny a otestovány na serveru merlin.fit.vutbr.cz dne 21. 9. 2024.
+  Vzhledem k tomu, že jsme museli na poslední chvíli měnit implementaci kvůli problémům s kompatibilitou na serveru merlin.fit.vutbr.cz 
+  (došlo nedávno ke změnám instalovaných Python knihoven), uvádíme, že skripty pro vygenerování data.tsv byly naposledy spuštěny 
+  a otestovány na serveru merlin.fit.vutbr.cz dne 12. 10. 2024.
