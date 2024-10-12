@@ -1,8 +1,9 @@
-import argparse
-
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 from urllib.request import urlopen
+import argparse
+import sys
+import subprocess
 
 BASE_URL = "https://www.autoscout24.com"
 CARS_LISTING_URL = "https://www.autoscout24.com/lst"
@@ -19,8 +20,16 @@ if __name__ == "__main__":
   while n_urls_needed:
     url = urljoin(CARS_LISTING_URL, f"?page={page_num}") # each cycle go to the next page of the listing
 
-    with urlopen(url) as response:
-      html = response.read().decode('utf-8')
+    try:
+      with urlopen(url) as response:
+        html = response.read().decode()
+    except:
+      try:
+        response = subprocess.run(["curl", url], capture_output=True, check=True)
+        html = response.stdout.decode()
+      except:
+        print(f"WARNING: Unable to fetch URL: {url}", file=sys.stderr)
+        break
 
     soup = BeautifulSoup(html, 'html.parser')
     a_tags = soup.find_all('a', class_='ListItem_title__ndA4s') # find all links to car offers
