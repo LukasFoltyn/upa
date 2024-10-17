@@ -4,22 +4,21 @@ import argparse
 HEADER = 1
 
 def line_protocol(input_csv, output_txt):
-    
   df = pd.read_csv(input_csv, sep=';', skiprows=HEADER, names=["measurement", "date", "location", "count"])
 
-  # set "measurement" type
+  # set the "measurement" name as required by the line protocol
   df["measurement"] = "vehicle_count"
 
   # escape spaces in location
   df["location"] = df["location"].str.replace(" ", "\\ ")
 
-  # unix timestamp
+  # convert timestamp into the unix format
   df["timestamp"] = pd.to_datetime(df["date"], format="%d.%m.%Y").astype(int) // 10**9
 
-  # InfluxDB line protocol format
+  # create the InfluxDB line protocol format
   df['line_protocol'] = df.apply(lambda row: f"{row['measurement']},location={row['location']} n={row['count']} {row['timestamp']}", axis=1)
 
-  # write to file
+  # write the line protocol to file
   with open(output_txt, 'w') as f:
     f.write('\n'.join(df['line_protocol']))
 

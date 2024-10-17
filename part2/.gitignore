@@ -5,3 +5,4 @@
 *.csv
 *.token
 *.txt
+__pycache__

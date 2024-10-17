@@ -1,6 +1,8 @@
 #!/bin/bash
 
-# influxdb and influx-cli must be installed and following organization with bucket must exist
+# IMPORTANT: run `export TOKEN=<your_token>` before launching this script
+
+# influxdb and influx-cli must be installed and following organization with bucket must exist (or will be created)
 ORG_NAME="test-org"
 BUCKET_NAME="test-bucket"
 
@@ -10,34 +12,36 @@ iconv -f ISO-8859-2 -t UTF-8 export-statistiky-2020.csv > export-statistiky-2020
 # process the csv file to line protocol format used for InfluxDB import
 python3 line_protocol.py -f export-statistiky-2020.csv -o counts.txt
 
-# imports the measurements into InfluxDB, organization test-org, bucket test-bucket must exist
-influx write --org $ORG_NAME --bucket $BUCKET_NAME --file counts.txt --precision s
+# storage definition and data import
+influx org create --name $ORG_NAME --token=$TOKEN                       # create organization
+influx bucket create --name $BUCKET_NAME --org $ORG_NAME --token=$TOKEN # create bucket within the previously created organization
+influx write --org $ORG_NAME --bucket $BUCKET_NAME --file counts.txt --precision s --token=$TOKEN   # import data
 
 # queries
 echo -e "#------------------------- QUERY EXAMPLE - 1 -------------------------#\n"
 
-influx query --org $ORG_NAME "from(bucket: \"${BUCKET_NAME}\")
+influx query --token=$TOKEN --org $ORG_NAME "from(bucket: \"${BUCKET_NAME}\")
   |> range(start: 0)
   |> filter(fn: (r) => r._measurement == \"vehicle_count\")
   |> sum()
   |> group()
   |> sort(columns: [\"_value\"], desc: true)
   |> limit(n: 10)
-  |> map(fn: (r) => ({location: r.location, fines_count: r._value}))
-  |> yield(name: \"Top 10 locations with the highest fines count\")"
+  |> map(fn: (r) => ({crossings: r._value, intersection: r.location}))
+  |> yield(name: \"10 intersections with the heaviest traffic\")"
 
 
 echo -e "\n#------------------------- QUERY EXAMPLE - 2 -------------------------#\n"
   
-influx query --org $ORG_NAME "import \"date\" 
+influx query --org $ORG_NAME --token=$TOKEN "import \"date\" 
 from(bucket: \"${BUCKET_NAME}\")
   |> range(start: 0)
   |> filter(fn: (r) => r._measurement == \"vehicle_count\" and r.location == \"Rudná x Místecká - směr Vítkovice\")
-  |> map(fn: (r) => ({ month: date.month(t: r._time), fines_count: r._value }))
+  |> map(fn: (r) => ({ month: date.month(t: r._time), crossings: r._value }))
   |> group(columns: [\"month\"], mode: \"by\")
-  |> sum(column: \"fines_count\")
+  |> sum(column: \"crossings\")
   |> group() 
-  |> max(column: \"fines_count\")
+  |> max(column: \"crossings\")
   |> map(fn: (r) => {
       month_str = if r.month == 1 then \"January\" 
                   else if r.month == 2 then \"February\" 
@@ -51,6 +55,6 @@ from(bucket: \"${BUCKET_NAME}\")
                   else if r.month == 10 then \"October\" 
                   else if r.month == 11 then \"November\" 
                   else \"December\"
-      return { month: month_str, fines_count: r.fines_count }
+      return { crossings: r.crossings, month: month_str }
   })
-  |> yield(name: \"The most fined month in Rudná x Místecká - směr Vítkovice\")"
+  |> yield(name: \"Month with the heaviest traffic in Rudná x Místecká - směr Vítkovice\")"
