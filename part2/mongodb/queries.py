@@ -6,6 +6,7 @@ client = pymongo.MongoClient(DB_LOCATION)
 db = client[DATABASE_NAME]
 collection = db[COLLECTION_NAME]
 
+print("\n#------------------------- QUERY EXAMPLE - 1 -------------------------#")
 # Query 1: count all territories that have price for each year and where the price increased each year
 count = collection.count_documents({
     "$and": [
@@ -27,6 +28,7 @@ count = collection.count_documents({
 })
 print(f"Price increased each year in {count} territories.")
 
+print("\n#------------------------- QUERY EXAMPLE - 2 -------------------------#")
 # Query 2: find all territories in a 1 km radius from a specific location within the price range 800-900 in 2020
 territories = collection.find({
     "$and": [
@@ -53,5 +55,7 @@ territories = collection.find({
         }
     ]
 })
+
+print("Territories in a 1 km radius from the location (49.829706, 18.268118) with price between 800-900 in 2020:")
 for territory in territories:
-    print(territory["_id"], territory["properties"])
+    print(f"  _id: {territory['_id']}, properties: {territory['properties']}")

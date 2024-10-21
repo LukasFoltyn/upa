@@ -1,0 +1,20 @@
+
+#------------------------- QUERY EXAMPLE - 1 -------------------------#
+Price increased each year in 51 territories.
+
+#------------------------- QUERY EXAMPLE - 2 -------------------------#
+Territories in a 1 km radius from the location (49.829706, 18.268118) with price between 800-900 in 2020:
+  _id: 6716adc1b13f418db3c2567d, properties: {'PRICE_2018': '800', 'CIS_KU': '16', 'PRICE_2019': '800', 'PRICE_2020': '800'}
+  _id: 6716adc2b13f418db3c257d9, properties: {'PRICE_2018': '900', 'CIS_KU': '16', 'PRICE_2020': '900'}
+  _id: 6716adc2b13f418db3c2578c, properties: {'PRICE_2018': '820', 'CIS_KU': '14', 'PRICE_2019': 'neoceněno', 'PRICE_2020': '820'}
+  _id: 6716adc1b13f418db3c255f1, properties: {'PRICE_2018': '830', 'CIS_KU': '14', 'PRICE_2019': '1000', 'PRICE_2020': '830'}
+  _id: 6716adc2b13f418db3c256de, properties: {'PRICE_2018': '820', 'CIS_KU': '14', 'PRICE_2020': '820'}
+  _id: 6716adc0b13f418db3c251c9, properties: {'PRICE_2018': '800', 'CIS_KU': '16', 'PRICE_2019': 'neoceněno', 'PRICE_2020': '800'}
+  _id: 6716adc0b13f418db3c25213, properties: {'PRICE_2018': '700', 'CIS_KU': '14', 'PRICE_2019': 'neoceněno', 'PRICE_2020': '800'}
+  _id: 6716adc2b13f418db3c258de, properties: {'PRICE_2018': '800', 'CIS_KU': '16', 'PRICE_2020': '800'}
+  _id: 6716adc0b13f418db3c2513f, properties: {'PRICE_2018': '800', 'CIS_KU': '16', 'PRICE_2019': '1120', 'PRICE_2020': '800'}
+  _id: 6716adc1b13f418db3c25632, properties: {'PRICE_2018': '860', 'CIS_KU': '16', 'PRICE_2019': 'neoceněno', 'PRICE_2020': '860'}
+  _id: 6716adc2b13f418db3c257cf, properties: {'PRICE_2018': '840', 'CIS_KU': '16', 'PRICE_2019': '1250', 'PRICE_2020': '840'}
+  _id: 6716adc1b13f418db3c256c5, properties: {'PRICE_2018': '850', 'CIS_KU': '14', 'PRICE_2020': '850'}
+  _id: 6716adc1b13f418db3c25626, properties: {'PRICE_2018': '800', 'CIS_KU': '16', 'PRICE_2019': 'neoceněno', 'PRICE_2020': '800'}
+  _id: 6716adc2b13f418db3c2589a, properties: {'PRICE_2018': '820', 'CIS_KU': '14', 'PRICE_2020': '820'}

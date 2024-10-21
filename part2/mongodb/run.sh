@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# convert the code above with a for loop
 for i in {18..20}
 do
     dataset="cenova_mapa_${i}_WGS84_gjson.zip"
@@ -19,6 +18,5 @@ do
     sed -i "s/\"LABEL\"/\"PRICE_20${i}\"/g" $price_map
 done
 
-# create a python file to store the file names
-echo "BASE_FILE_NAME='price_map_18.json'" > file_names.py
-echo "UPDATES_FILE_NAMES=['price_map_19.json', 'price_map_20.json']" >> file_names.py
+python3 data_import.py
+python3 queries.py

@@ -28,21 +28,28 @@ collection.create_index([("geometry", pymongo.GEOSPHERE)])
 # load and insert the base file features
 base_geojson = load_geojson(BASE_FILE_NAME)
 for feature in base_geojson:
+    # make sure invalid geometries are skipped, the '_id' field is going to be added automatically
     try:
-        # Insert the feature into the database
+        # insert the feature into the database
         collection.insert_one(feature)
     except Exception as e:
         print(f"Error inserting feature: {e}", file=sys.stderr)
 
 # process each update file
 for update_file in UPDATES_FILE_NAMES:
+    # load the GeoJSON data from the file
     new_geojson = load_geojson(update_file)
+    # extract the year from the file name
     year = "20" + re.search(r'\d+', update_file).group()
     
     for feature in new_geojson:
         # Define the query to check if a feature with the same coordinates exists
         query = {
             "geometry": {
+                # ideally, we would like to use something like $geoMatch, 
+                # but it is not supported in the current version of MongoDB
+                # this might not work correctly in all cases, it is just 
+                # for demonstration purpose of the concept
                 "$geoIntersects": {
                     "$geometry": feature["geometry"]
                 }

@@ -1,0 +1,24 @@
+#------------------------- QUERY EXAMPLE - 1 -------------------------#
+
+Result: 10 intersections with the heaviest traffic
+Table: keys: []
+                   intersection:string               crossings:float
+--------------------------------------  ----------------------------
+Rudná x Místecká - směr Vítkovice                       1868220
+Mariánskohorská x 28. října - s...                       1604561
+Plzeňská x Horní - od UMOb Ostra...                       1578728
+  Vratimovská x Rudná - od Vítkovic                       1501890
+     Místecká x Hrabová - z Ostravy                       1399416
+Rudná x Místecká - od Místecké...                       1119887
+Rudná x silnice č. 11 - směr Hav...                       1109223
+ Frýdecká x Těínská - od Rudné                       1050924
+Mariánskohorská x Cihelní - od V...                       1012425
+Rudná x silnice č. 11 - směr Ost...                       1000517
+
+#------------------------- QUERY EXAMPLE - 2 -------------------------#
+
+Result: Month with the heaviest traffic in Rudná x Místecká - směr Vítkovice
+Table: keys: []
+             crossings:float            month:string
+----------------------------  ----------------------
+                      514787               September
