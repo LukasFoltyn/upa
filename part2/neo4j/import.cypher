@@ -1,3 +1,9 @@
+MATCH (b:Borough)
+DETACH DELETE b;
+
+MATCH (d:District)
+DETACH DELETE d;
+
 // Boroughs and their relationships
 LOAD CSV
 WITH HEADERS FROM 'https://drive.google.com/uc?export=download&id=1TCMU7xa92jgDakIMPn6w3pZnSi_DyCWT' AS row
