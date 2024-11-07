@@ -9,7 +9,7 @@ DESCRIBE KEYSPACE pocitova_mapa;
 USE pocitova_mapa;
 
 // create a new table for storing the records
-CREATE TABLE IF NOT EXISTS feeling (
+CREATE TABLE IF NOT EXISTS feelings (
   NAZOR text,
   DATUM date,
   OBVOD text,
@@ -30,10 +30,10 @@ CREATE TABLE IF NOT EXISTS feeling (
 WITH comment = 'The feelings of Ostrava residents and visitors regarding the different parts of the city.';
 
 // print out some information about the created table
-DESCRIBE feeling;
+DESCRIBE feelings;
 
 // import the data from the CSV file
-COPY feeling (
+COPY feelings (
   ID,
   NAZOR,
   DATUM,
@@ -48,3 +48,6 @@ COPY feeling (
 )
 FROM 'pocitova_mapa.csv'
 WITH HEADER = true;
+
+//create an index on the age column so we can use it in the queries
+CREATE INDEX age ON feelings (VEK);

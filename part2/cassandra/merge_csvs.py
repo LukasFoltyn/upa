@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 import argparse
 import uuid
 
@@ -28,6 +29,9 @@ def merge(csvs, out_csv):
 
   # add a new column 'ID' with unique values
   merged_df['ID'] = [uuid.uuid4() for _ in range(len(merged_df))]
+
+  # replace ' ' strings with NaN, otherwise it is treated as a valid value
+  merged_df.replace(' ', np.nan, inplace=True)
 
   # save the merged DataFrame to a CSV file
   merged_df.to_csv(out_csv, index=False)
