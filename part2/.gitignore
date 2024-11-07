@@ -6,4 +6,6 @@
 *.token
 *.txt
 *.out
+!run_stdout.out
+!run_stderr.out
 __pycache__

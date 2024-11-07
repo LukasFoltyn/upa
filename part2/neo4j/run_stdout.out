@@ -1,0 +1,58 @@
++-------------------+
+| District          |
++-------------------+
+| "Lhotka"          |
+| "Mariánské Hory"  |
+| "Hulváky"         |
+| "Vítkovice"       |
+| "Petřkovice"      |
+| "Heřmanice"       |
+| "Hrušov"          |
+| "Kunčice"         |
+| "Slezská Ostrava" |
+| "Antošovice"      |
+| "Koblov"          |
+| "Muglinov"        |
+| "Kunčičky"        |
++-------------------+
+
++-------------------------------------------------+
+| Borough                     | NumberOfDistricts |
++-------------------------------------------------+
+| "Slezská Ostrava"           | 8                 |
+| "Ostrava - Jih"             | 5                 |
+| "Moravská Ostrava a Přívoz" | 2                 |
+| "Mariánské Hory a Hulváky"  | 2                 |
+| "Radvanice a Bartovice"     | 2                 |
+| "Nová Ves"                  | 1                 |
+| "Nová Bělá"                 | 1                 |
+| "Petřkovice"                | 1                 |
+| "Hošťálkovice"              | 1                 |
+| "Krásné Pole"               | 1                 |
+| "Poruba"                    | 1                 |
+| "Svinov"                    | 1                 |
+| "Vítkovice"                 | 1                 |
+| "Polanka nad Odrou"         | 1                 |
+| "Stará Bělá"                | 1                 |
+| "Plesná"                    | 1                 |
+| "Martinov"                  | 1                 |
+| "Třebovice"                 | 1                 |
+| "Hrabová"                   | 1                 |
+| "Michálkovice"              | 1                 |
+| "Lhotka"                    | 1                 |
+| "Pustkovec"                 | 1                 |
+| "Proskovice"                | 1                 |
++-------------------------------------------------+
+
++-----------------+
+| CommonNeighbour |
++-----------------+
+| "Petřkovice"    |
+| "Vítkovice"     |
++-----------------+
+
++-------------------------------------+
+| Borough  | Area                     |
++-------------------------------------+
+| "Poruba" | "13.178487940311037 km²" |
++-------------------------------------+
