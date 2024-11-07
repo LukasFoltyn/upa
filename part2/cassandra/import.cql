@@ -1,3 +1,6 @@
+// delete the keyspace if it already exists
+DROP KEYSPACE IF EXISTS pocitova_mapa;
+
 // create new keyspace (database instance)
 CREATE KEYSPACE IF NOT EXISTS pocitova_mapa
 WITH replication = { 'class': 'SimpleStrategy', 'replication_factor': '1' };
