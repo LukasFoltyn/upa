@@ -54,4 +54,4 @@ if __name__ == "__main__":
     df = df[["price eur"] + [col for col in df.columns if col != "price eur"]]
 
     # save the cleaned data to a new file
-    df.to_csv("cleaned_data.tsv", sep='\t', index=False)
+    df.to_csv("data_cleaned.tsv", sep='\t', index=False)

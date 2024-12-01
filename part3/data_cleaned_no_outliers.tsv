@@ -22,7 +22,6 @@ price eur	manufacturer	fuel type	gearbox	mileage	first registration	color	locati
 3900	Nissan	Gasoline	Manual	90.0	4444.0	Black	BE	50	68
 1490	Kia	Gasoline	Manual	217.0	3259.0	Black	NL	45	61
 1799	Fiat	Diesel	Manual	174.0	4383.0	Grey	NL	62	84
-639900	Rolls-Royce	Gasoline	Automatic	50.0	6302.0158944738505	Grey	DE	441	600
 1799	Citroen	Gasoline	Manual	170.0	3745.0	Black	DE	54	73
 7950	Mercedes-Benz	Diesel	Manual	167.0	5420.0	Red	BE	66	90
 3500	Audi	Diesel	Manual	220.0	3136.0	Black	IT	125	170
@@ -48,7 +47,6 @@ price eur	manufacturer	fuel type	gearbox	mileage	first registration	color	locati
 5790	Honda	Diesel	Manual	195.0	3653.0	Silver	DE	103	140
 18950	Jaguar	Diesel	Automatic	117.0	6516.0	Black	BE	132	179
 6888	Citroen	Gasoline	Automatic	44.0	4689.0	Grey	NL	88	120
-12900	Opel	Gasoline	Manual	0.0	6911.503080672783	Silver	IT	55	75
 6900	Mazda	Diesel	Manual	221.0	6547.0	Blue	IT	77	105
 8490	Volkswagen	Diesel	Manual	79.0	5936.0	Grey	IT	66	90
 10950	BMW	Gasoline	Automatic	199.0	4536.0	Grey	NL	150	204
@@ -70,7 +68,6 @@ price eur	manufacturer	fuel type	gearbox	mileage	first registration	color	locati
 16949	BMW	Gasoline	Automatic	78.0	7124.0	Black	NL	141	192
 3700	Ford	Diesel	Manual	179.0	3867.0	Black	IT	50	68
 4000	Volkswagen	Diesel	Automatic	227.0	2588.0	Grey	DE	103	140
-83790	Mercedes-Benz	Electric	Automatic	8.0	9163.0	Black	DE	265	360
 4000	Renault	Gasoline	Manual	49.0	3837.0	White	NL	43	58
 22899	BMW	Diesel	Automatic	73.0	6455.0	Black	BE	120	163
 3897	Opel	Gasoline	Manual	187.0	4475.0	Black	DE	74	101
@@ -96,7 +93,6 @@ price eur	manufacturer	fuel type	gearbox	mileage	first registration	color	locati
 10790	Audi	Diesel	Manual	149.0	5510.0	Black	BE	77	105
 13900	Alfa	Diesel	Manual	176.0	6575.0	Red	IT	132	179
 2990	Lancia	Diesel	Manual	248.0	4232.0	Black	BE	85	116
-5990	Mercedes-Benz	Diesel	Automatic	414.0	3837.0	Silver	DE	165	224
 2999	Skoda	Gasoline	Manual	82.0	1461.0	Grey	DE	55	75
 13900	Peugeot	Gasoline	Automatic	141.0	8250.0	Black	DE	96	131
 3800	Hyundai	LPG	Manual	131.0	3990.0	White	IT	49	67
@@ -115,14 +111,12 @@ price eur	manufacturer	fuel type	gearbox	mileage	first registration	color	locati
 3990	Fiat	Gasoline	Manual	94.0	4110.0	Silver	IT	57	77
 16490	Peugeot	Diesel	Automatic	51.0	7916.0	Orange	IT	96	131
 7490	Volkswagen	Gasoline	Manual	49.0	4720.0	Red	DE	51	69
-3600	Skoda	Diesel	Manual	431.0	4355.0	Black	NL	77	105
 6200	Audi	Diesel	Automatic	250.0	5055.0	Black	IT	105	143
 4990	Renault	Diesel	Manual	122.0	4658.0	Grey	BE	81	110
 18950	Volkswagen	Diesel	Automatic	301.0	7277.0	White	BE	110	150
 8900	BMW	Diesel	Manual	196.0	5966.0	White	IT	110	150
 13490	Peugeot	Gasoline	Manual	148.0	6881.0	Black	BE	96	131
 3950	Renault	Diesel	Automatic	248.0	4018.0	Blue	BE	127	173
-21990	Tesla	Electric	Automatic	155.0	7458.0	Grey	AT	355	483
 11400	Audi	Diesel	Manual	185.0	6575.0	White	IT	81	110
 11750	Kia	Gasoline	Manual	1.0	9346.0	Grey	IT	49	67
 5910	Subaru	Diesel	Manual	223.0	5451.0	Silver	DE	108	147

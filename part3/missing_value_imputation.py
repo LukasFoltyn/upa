@@ -3,7 +3,7 @@ import pandas as pd
 from sklearn.linear_model import LinearRegression
 
 if __name__ == "__main__":
-    df = pd.read_csv("cleaned_data.tsv", sep='\t')
+    df = pd.read_csv("data_cleaned_no_outliers.tsv", sep='\t')
     
     """
     First, analyze the number of missing values per sample and per column.
@@ -30,7 +30,8 @@ if __name__ == "__main__":
     print(f"\nTotal number of missing values: {total_missing_values}")
 
     """
-    Second, perform imputation of missing values. There are 3 columns with missing values: 
+    After removing the outliers, there are no more missing values. We at least describe and prepare the code for missing value imputation.
+    There might be missing values e.g. in the following 3 columns (in fact there are if we do not remove the outliers): 
       - 'first registration'
       - 'mileage'
       - 'color'
@@ -48,7 +49,8 @@ if __name__ == "__main__":
     df_median["mileage"] = df_median["mileage"].fillna(df_median["mileage"].median())
 
     # save the data frame with median imputation
-    df_median.to_csv("imputed_data_median.tsv", sep='\t', index=False)
+    # FIXME: uncomment the following line if there are actually missing values in the data
+    #df_median.to_csv("data_cleaned_no_outliers_imputed_median.tsv", sep='\t', index=False)
 
     # copy the data frame for linear regression imputation
     df_regression = df.copy()
@@ -81,6 +83,7 @@ if __name__ == "__main__":
         print("There are no more samples with missing values in 'first registration'.", file=sys.stderr)
 
     # save the data frame with linear regression imputation
-    df_regression.to_csv("imputed_data_regression.tsv", sep='\t', index=False)
+    # FIXME: uncomment the following line if there are actually missing values in the data
+    #df_regression.to_csv("data_cleaned_no_outliers_imputed_regression.tsv", sep='\t', index=False)
 
 
