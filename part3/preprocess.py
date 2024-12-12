@@ -45,7 +45,7 @@ if __name__ == "__main__":
     df.drop(columns=["power"], inplace=True)
 
     # convert mileage from e.g. '10 km' to 10
-    df["mileage"] = df["mileage"].str.extract(r"(\d+)").astype(float)
+    df["mileage"] = df["mileage"].str.extract(r"([\d,]+)").replace(',', '', regex=True).astype(float)
 
     # move manufacturer column to first position (it will become the second column)
     df = df[["manufacturer"] + [col for col in df.columns if col != "manufacturer"]]

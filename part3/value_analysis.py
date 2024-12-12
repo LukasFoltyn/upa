@@ -1,5 +1,3 @@
-# TODO: do some analysis of the values, min, max, mean, median, etc. for each column, plot various graphs
-
 import pandas as pd
 import matplotlib.pyplot as plt
 import math
