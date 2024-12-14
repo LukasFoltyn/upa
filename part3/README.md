@@ -33,7 +33,7 @@ color                 |    string    | White
 location              |    string    | Höhenstraße 10 , 70736 Fellbach, DE
 ```
 
-Before some kind of initial data analysis, we use the **preprocess.py** script to prepocess the data in such way so it makes the analysis easier. We applied following adjustments:
+Before some kind of initial data analysis, we use the ``preprocess.py`` script to prepocess the data in such way so it makes the analysis easier. We applied following adjustments:
 
 ```
 1. The 'url' column is dropped.
@@ -87,26 +87,41 @@ TODO
 TODO
 
 ## Prepare for Training
-TODO
+- **Discretization of Continues Attributes**
 
-## Exploratory Data Analysis
+  To discretize the continous attributes we used binning.
+  Based on some knowledge about cars and the distributions
+  of given attributes we hand picked the bin intervals and gave them some meaningful names. One of the examples can be price which started at 700 and went up to 35000 euros. The mean was around 7500 euros. Therefore we chose four categories:
 
-- Exploration of Dataset Attributes
+  ```
+  "price eur": (
+            [0, 4000, 12000, 20000, float("inf")],
+            ["cheap", "moderate", "expensive", "luxury"],
+        ),
+  ```
+  where ``cheap`` represents bin $[0, 4000]$ and so on..
 
-- Outlier Analysis
+- **Continuousization of Discrete Attributes and Normalization**
   
-- Missing Values Analysis
- 
-- Correlation Analysis
+  All the categorical attributes were encoded with [LabelEncoder](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.LabelEncoder.html), which assigns to each unique label a number from range $[0, num\_categories - 1]$. Ideally before feeding this data to our classifier, would convert these indices to one-hot encoded vectors, which is a better representation, especially when the attributes are not ordinal. Following code shows example of such conversion for one categorical attribute.
 
-## Data Preparation
+```
+import numpy as np
 
-- Redundant Attributes Removal
+    # example of converting index label encoding to one-hot encoding
+    cat_indices = [1, 0, 3, 0, 2]
+    n_cat = np.max(cat_indices) + 1
+    one_hot = np.eye(n_cat)[cat_indices]
 
-- Outliers Removal
+    # output:
+    #
+    # [[0. 1. 0. 0.]
+    # [1. 0. 0. 0.]
+    # [0. 0. 0. 1.]
+    # [1. 0. 0. 0.]
+    # [0. 0. 1. 0.]]
+```
 
-- Missing Values Imputation
+To normalize numerical attributes into the range $[0, 1]$, we use a standard equation:
 
-- Discretization of Continues Attributes
-
-- Continuousization of Discrete Attributes and Normalization
+  $x_n = {x_n - min(x_1, x_2, \dots, x_N) \over max(x_1, x_2, \dots, x_N) - min(x_1, x_2, \dots, x_N)}$

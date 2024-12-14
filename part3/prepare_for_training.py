@@ -1,6 +1,7 @@
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder
 
+
 # transform NUMERICAL ATTRIBUTES into CATEGORICAL ATTRIBUTES
 def quantize(df: pd.DataFrame, cat_dict: dict):
     for col, (bins, labels) in cat_dict.items():
@@ -37,11 +38,10 @@ if __name__ == "__main__":
     num_dataset, encoders = label_encode(normalize(df.copy()))
     num_dataset.to_csv("numerical_dataset.tsv", sep="\t", index=False)
 
-    # TODO: choose intervals that makes sense for given catogries, 'power HP' should be removed
-    # column : (bins thresholds, labels)
+    # column name : (bins thresholds, labels)
     to_cat_dict = {
         "price eur": (
-            [0, 5000, 12000, 20000, float("inf")],
+            [0, 4000, 12000, 20000, float("inf")],
             ["cheap", "moderate", "expensive", "luxury"],
         ),
         "mileage": (
@@ -49,7 +49,7 @@ if __name__ == "__main__":
             ["A", "B", "C", "D"],
         ),
         "first registration": (
-            [0, 2000, 6000, float("inf")],
+            [0, 2500, 7500, float("inf")],
             ["old", "recent", "sota"],
         ),
         "power kW": (
@@ -60,3 +60,7 @@ if __name__ == "__main__":
 
     cat_dataset = quantize(df, to_cat_dict)
     cat_dataset.to_csv("categorical_dataset.tsv", sep="\t", index=False)
+
+
+    
+        
