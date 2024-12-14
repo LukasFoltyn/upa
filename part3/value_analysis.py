@@ -43,8 +43,8 @@ if __name__ == "__main__":
     for ax, cat_attribute in zip(axes, df_categorical.columns):
         df[cat_attribute].value_counts().plot(ax=ax, kind="bar", color="skyblue", edgecolor="black")
         ax.set_title(f"{cat_attribute}")
-        ax.set_xlabel("Class")
         ax.set_ylabel("Frequency")
+        ax.set_xlabel(None)
 
     plt.tight_layout()
     plt.savefig("categorical_attributes_histograms.png")

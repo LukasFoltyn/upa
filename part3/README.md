@@ -19,7 +19,7 @@ The data we are looking into in this homework comes from car dealership website 
 
 The data we obtain by websracping have the following attributes:
 ```
-attribute name        |   data type  | example |
+attribute name        |   data type  | example
 ---------------------------------------------------------------------
 url                   |    string    | ...autoscout24.com/offers/bmw...									
 model                 |    string    | BMW 116 i i Sport M-Paket...
@@ -60,7 +60,7 @@ registration available in the dataset.
 The final structure of the data for analysis is as follows:
 
 ```
-attribute name        |   data type  | example |
+attribute name        |   data type  | example
 ---------------------------------------------------------------------
 price                 |    int       | 6500
 manufacturer          |    string    | BMW
@@ -84,7 +84,35 @@ Our data do not have any missing values after removing the outliers. However, we
 TODO
 
 ## Value Analysis
-TODO
+To laverage the capabilities of the [pandas](https://pandas.pydata.org/) library, we can split the dataset into categorical and numerical attributes subsets on which we can apply `describe` function that provides us with the main descriptive characteristics for each attribute. We get following summary:
+
+```
+------- Value analysis of the numerical columns -------
+
+          price eur       mileage  first registration    power kW    power HP
+count    141.000000     141.00000          141.000000  141.000000  141.000000
+mean    7823.482270  157348.29078         4930.056738   94.950355  129.141844
+std     6006.625793   74167.18555         1984.485647   31.647236   43.024508
+min      699.000000       1.00000            0.000000   40.000000   54.000000
+25%     3500.000000  108916.00000         3714.000000   74.000000  101.000000
+50%     6200.000000  163077.00000         4841.000000   92.000000  125.000000
+75%    10910.000000  206257.00000         6271.000000  110.000000  150.000000
+max    35999.000000  369400.00000         9346.000000  220.000000  299.000000
+
+------- Value analysis of the categorical columns -------
+
+       manufacturer fuel type gearbox  color location
+count           141       141     141    141      141
+unique           31         5       3     10        5
+top      Volkswagen  Gasoline  Manual  Black       DE
+freq             19        69      90     40       43
+```
+
+To get even more detailed look into the distributions of given attributes and their values, we used histogram plots for both numerical and categorical attributes. The results can be seen in the figures below.
+
+![numerical](numerical_attributes_histograms.png)
+
+![categorical](categorical_attributes_histograms.png)
 
 ## Prepare for Training
 - **Discretization of Continues Attributes**
@@ -103,25 +131,25 @@ TODO
 
 - **Continuousization of Discrete Attributes and Normalization**
   
-  All the categorical attributes were encoded with [LabelEncoder](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.LabelEncoder.html), which assigns to each unique label a number from range $[0, num\_categories - 1]$. Ideally before feeding this data to our classifier, would convert these indices to one-hot encoded vectors, which is a better representation, especially when the attributes are not ordinal. Following code shows example of such conversion for one categorical attribute.
+  All the categorical attributes were encoded with [LabelEncoder](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.LabelEncoder.html), which assigns to each unique label a number from range $[0, numCategories - 1]$. Ideally before feeding this data to our classifier, we would convert these indices to one-hot encoded vectors, which is a better representation, especially when the attributes are not ordinal. Following code shows example of such conversion for one categorical attribute.
 
-```
-import numpy as np
+  ```
+  import numpy as np
 
-    # example of converting index label encoding to one-hot encoding
-    cat_indices = [1, 0, 3, 0, 2]
-    n_cat = np.max(cat_indices) + 1
-    one_hot = np.eye(n_cat)[cat_indices]
+      # example of converting index label encoding to one-hot encoding
+      cat_indices = [1, 0, 3, 0, 2]
+      n_cat = np.max(cat_indices) + 1
+      one_hot = np.eye(n_cat)[cat_indices]
 
-    # output:
-    #
-    # [[0. 1. 0. 0.]
-    # [1. 0. 0. 0.]
-    # [0. 0. 0. 1.]
-    # [1. 0. 0. 0.]
-    # [0. 0. 1. 0.]]
-```
+      # output:
+      #
+      # [[0. 1. 0. 0.]
+      # [1. 0. 0. 0.]
+      # [0. 0. 0. 1.]
+      # [1. 0. 0. 0.]
+      # [0. 0. 1. 0.]]
+  ```
 
-To normalize numerical attributes into the range $[0, 1]$, we use a standard equation:
+  To normalize numerical attributes into the range $[0, 1]$, we use a standard equation:
 
   $x_n = {x_n - min(x_1, x_2, \dots, x_N) \over max(x_1, x_2, \dots, x_N) - min(x_1, x_2, \dots, x_N)}$
