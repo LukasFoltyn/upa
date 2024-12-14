@@ -1,0 +1,41 @@
+# Data Preparation and Descriptive Characteristics
+This file contains the documentation for the 3rd project in the Data Storage and Preparation course 2024/2025.
+
+## Directory Structure
+The `run.sh` script implements our data preparation pipeline. Multiple python scripts are called from there generating various plots and the `run_output.txt` textual analysis. The initial data is stored in `data.tsv` (copied from the 1st project to this class). Each python script that modifies the data creates a new file as follows:
+* `preprocessing.py` -> `data_cleaned.tsv`,
+* `outliers.py` -> `data_cleaned_no_outlier.tsv`,
+* `missing_value_imputation.py` does not produce any new files, because there are no missing values in the data,
+* `correlation_analysis.py`, `value_analysis.py` also do not produce any new files, they only generate plots.
+* `prepare_for_training.py` -> `numerical_dataset.tsv`, `categorical_dataset.tsv`.
+
+All the outputs including produced plots are included in the submitted archive. To replicate the results, simply run the `run.sh` script (all plots will be shown for 5 seconds).
+
+## Preprocessing
+The `preprocessing.py` preprocesses the data from the 'data.tsv' file by performing the following steps:
+  1. The 'url' column is dropped.
+  2. A new column 'manufacturer' is created by extracting the first word (the first word of a the manufacturer name) from the 
+  'model' column and the original 'model' column is dropped.
+  3. The 'price' column is converted text representation of the price to an integer and the column is renamed to 'price eur'.
+  4. The 'first registration' column is converted from a string representation of a date to the number of days since the first 
+  registration available in the dataset.
+  5. The 'location' column is converted to just the country code.
+  6. The 'power' column is split into 'power kW' and 'power HP' columns and the original 'power' column is dropped.
+  7. The 'mileage' column is converted from a string representation of the mileage to a float.
+  8. The 'manufacturer' column is moved to the second position.
+  9. The 'price eur' column is moved to the first position. This will be the target column.
+
+## Outliers Removal
+The `outliers.py` first analyzes outliers by different metrics (IQR, 2 standard deviations, 3 standard deviations) and then removes them from according to the 3 standard deviations metric. We have opted for this metric because our dataset is not large enough to remove unnecessary many data points.
+
+## Missing Value Imputation
+Our data do not have any missing values after removing the outliers. However, we have developed the `missing_value_imputation.py` script that would impute missing values using two techniques. TODO
+
+## Correlation Analysis
+TODO
+
+## Value Analysis
+TODO
+
+## Prepare for Training
+TODO

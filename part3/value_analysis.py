@@ -7,7 +7,7 @@ if __name__ == "__main__":
 
     df_numerical = df.select_dtypes(include="number")
     df_categorical = df.select_dtypes(include="object")
-
+                
     print(
         "--------------------- Value analysis of the numerical columns ---------------------\n"
     )
@@ -19,7 +19,15 @@ if __name__ == "__main__":
     print(df_categorical.describe())
 
     # plot histograms of the NUMERICAL ATTRIBUTES to see their distributions
-    df_numerical.hist(bins=15, figsize=(12, 8), grid=False, edgecolor="black")
+    fig, axes = plt.subplots(figsize=(12, 8))
+    df_numerical.hist(bins=25, grid=False, edgecolor="black", color="skyblue", ax=axes)
+    axes.set_xlabel("Value")
+    axes.set_ylabel("Frequency")
+    plt.tight_layout()
+    plt.savefig("numerical_attributes_histograms.png")
+    plt.show(block=False)
+    plt.pause(5)
+    plt.close()
 
     # plot distributions of the CATEGORICAL ATTRIBUTES
     n_cat = df_categorical.shape[1]
@@ -34,9 +42,12 @@ if __name__ == "__main__":
     # plot the distribution of each categorical attribute
     for ax, cat_attribute in zip(axes, df_categorical.columns):
         df[cat_attribute].value_counts().plot(ax=ax, kind="bar", color="skyblue", edgecolor="black")
-        ax.set_title(f"Distribution of {cat_attribute}")
-        ax.set_xlabel(cat_attribute)
+        ax.set_title(f"{cat_attribute}")
+        ax.set_xlabel("Class")
         ax.set_ylabel("Frequency")
 
     plt.tight_layout()
-    plt.show()
+    plt.savefig("categorical_attributes_histograms.png")
+    plt.show(block=False)
+    plt.pause(5)
+    plt.close()

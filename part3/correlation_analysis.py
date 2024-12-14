@@ -43,7 +43,9 @@ if __name__ == "__main__":
         axes[i // 2, i % 2].set_ylabel("price eur")
     plt.tight_layout()
     plt.savefig("scatter_plot_correlations.png")
-    plt.show()
+    plt.show(block=False)
+    plt.pause(5)
+    plt.close()
 
     # compute the association of the categorical columns with the target variable 'price'
     associations = pd.Series([correlation_ratio(df[column], df["price eur"]) for column in CATEGORICAL_COLUMNS], index=CATEGORICAL_COLUMNS)
