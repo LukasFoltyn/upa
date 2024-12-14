@@ -35,12 +35,16 @@ if __name__ == "__main__":
       - 'first registration'
       - 'mileage'
       - 'color'
+      - 'gearbox'
     Imputation of color does not make much sense, so the missing values will be set to 'unknown'. First registration and mileage will be
     imputed first using the median values and then using a simple linear regression model based on some other columns.
     """
 
-    # impute color
+    # impute color, set all missing values to 'unknown'
     df["color"] = df["color"].fillna("unknown")
+
+    # impute gearbox, set all missing values to mode
+    df["gearbox"] = df["gearbox"].fillna(df["gearbox"].mode()[0])
 
     # copy the data frame for median imputation
     df_median = df.copy()
