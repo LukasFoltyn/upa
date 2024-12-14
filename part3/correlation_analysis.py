@@ -32,7 +32,7 @@ if __name__ == "__main__":
 
     # compute the correlation of the numerical columns with the target variable 'price'
     correlations = df[NUMERICAL_COLUMNS[1:]].corrwith(df["price eur"]).sort_values(ascending=False)
-    print("Correlation with the target variable 'price':")
+    print("Correlations with the target variable 'price':")
     print(correlations)
 
     # create scatter plots for the numerical columns
@@ -49,17 +49,48 @@ if __name__ == "__main__":
 
     # compute the association of the categorical columns with the target variable 'price'
     associations = pd.Series([correlation_ratio(df[column], df["price eur"]) for column in CATEGORICAL_COLUMNS], index=CATEGORICAL_COLUMNS)
-    print("\nAssociation with the target variable 'price':")
+    print("\nAssociations with the target variable 'price':")
     print(associations)
 
-    # drop columns that have smaller correlation/association with the target variable 'price' than 0.15 in absolute value
-    columns_to_drop = correlations[abs(correlations) < 0.15].index.tolist() + associations[associations < 0.15].index.tolist()
-    print(f"\nColumns to drop: {', '.join(columns_to_drop)}")
-    df.drop(columns=columns_to_drop, inplace=True)
+    thresholds = {
+        "Uncorrelated/unassociated (columns to potentially drop)": 0.2,
+        "Weakly correlated/associated": 0.5,
+        "Moderately correlated/associated": 0.7,
+        "Strongly correlated/associated": 1.0,
+    }
+
+    print()
+    previous = 0
+    for threshold, value in thresholds.items():
+        print(f"{threshold} columns: {', '.join(correlations[(abs(correlations) > previous) & (abs(correlations) <= value)].index.tolist() + associations[(abs(associations) > previous) & (abs(associations) <= value)].index.tolist())}")
+        previous = value
 
     """
     Analyze the correlation/association between the predictor columns and decide which to further remove.
     """
 
-    # TODO: power kW and power HP are highly correlated, so we can remove one of them
+    # compute the correlation of the numerical columns with each other
+    correlations = df[NUMERICAL_COLUMNS[1:]].corr()
+    associations = pd.DataFrame([[correlation_ratio(df[column1], df[column2]) for column2 in NUMERICAL_COLUMNS[1:]] for column1 in CATEGORICAL_COLUMNS], index=CATEGORICAL_COLUMNS, columns=NUMERICAL_COLUMNS[1:])
+    
+    # plot 2 heatmaps for the correlation and association
+    fig, axes = plt.subplots(1, 2, figsize=(12, 8))
+    for ax, data, title in zip(axes, [correlations, associations], ["Correlation", "Association"]):
+        ax.matshow(data, cmap="coolwarm")
+        # add the correlation/association values to the heatmap
+        for i in range(len(data)):
+            for j in range(len(data.columns)):
+                ax.text(j, i, f"{data.iloc[i, j]:.2f}", ha="center", va="center", color="black")
+        ax.set_xticks(range(len(data.columns)))
+        ax.set_yticks(range(len(data.index)))
+        ax.set_xticklabels(data.columns)
+        ax.set_yticklabels(data.index)
+        ax.set_title(title)
+    plt.tight_layout()
+    plt.savefig("correlation_association_heatmaps.png")
+    plt.show(block=False)
+    plt.pause(5)
+    plt.close()
+
+    # TODO do only categorical columns against each other
     

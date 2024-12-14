@@ -1,5 +1,5 @@
 
-Number of outliers in the numerical columns by 1.5 * IRQ:
+Number of outliers in the numerical columns by 1.5 * IQR:
 price eur             7
 mileage               3
 first registration    0
@@ -46,13 +46,13 @@ Total number of missing values: 0
 
           price eur       mileage  first registration    power kW    power HP
 count    141.000000     141.00000          141.000000  141.000000  141.000000
-mean    7823.482270  157348.29078         4930.056738   94.950355  129.141844
+mean    7823.482270  157348.29078          -35.943262   94.950355  129.141844
 std     6006.625793   74167.18555         1984.485647   31.647236   43.024508
-min      699.000000       1.00000            0.000000   40.000000   54.000000
-25%     3500.000000  108916.00000         3714.000000   74.000000  101.000000
-50%     6200.000000  163077.00000         4841.000000   92.000000  125.000000
-75%    10910.000000  206257.00000         6271.000000  110.000000  150.000000
-max    35999.000000  369400.00000         9346.000000  220.000000  299.000000
+min      699.000000       1.00000        -4966.000000   40.000000   54.000000
+25%     3500.000000  108916.00000        -1252.000000   74.000000  101.000000
+50%     6200.000000  163077.00000         -125.000000   92.000000  125.000000
+75%    10910.000000  206257.00000         1305.000000  110.000000  150.000000
+max    35999.000000  369400.00000         4380.000000  220.000000  299.000000
 
 --------------------- Value analysis of the categorical columns ---------------------
 
@@ -62,14 +62,14 @@ unique           31         5       3     10        5
 top      Volkswagen  Gasoline  Manual  Black       DE
 freq             19        69      90     40       43
 
-Correlation with the target variable 'price':
+Correlations with the target variable 'price':
 first registration    0.780712
 power HP              0.547851
 power kW              0.547347
 mileage              -0.476929
 dtype: float64
 
-Association with the target variable 'price':
+Associations with the target variable 'price':
 manufacturer    0.512607
 fuel type       0.375981
 gearbox         0.236548
@@ -77,6 +77,6 @@ color           0.108976
 location        0.126775
 dtype: float64
 
-Columns to drop: color, location
+Columns to potentially drop: gearbox, color, location
 
 

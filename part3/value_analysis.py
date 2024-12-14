@@ -20,9 +20,10 @@ if __name__ == "__main__":
 
     # plot histograms of the NUMERICAL ATTRIBUTES to see their distributions
     fig, axes = plt.subplots(figsize=(12, 8))
-    df_numerical.hist(bins=25, grid=False, edgecolor="black", color="skyblue", ax=axes)
-    axes.set_xlabel("Value")
-    axes.set_ylabel("Frequency")
+    axes = df_numerical.hist(bins=25, grid=False, edgecolor="black", color="skyblue", ax=axes)
+    for ax in axes.flatten():
+        ax.set_ylabel("Frequency")
+        ax.set_xlabel(None)
     plt.tight_layout()
     plt.savefig("numerical_attributes_histograms.png")
     plt.show(block=False)

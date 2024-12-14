@@ -7,8 +7,8 @@ The following steps are performed:
   2. A new column 'manufacturer' is created by extracting the first word (the first word of a the manufacturer name) from the 
   'model' column and the original 'model' column is dropped.
   3. The 'price' column is converted text representation of the price to an integer and the column is renamed to 'price eur'.
-  4. The 'first registration' column is converted from a string representation of a date to the number of days since the first 
-  registration available in the dataset.
+  4. The 'first registration' column is converted from a string representation of a date to the number of days from the mean 
+     first registration (negative values mean before the mean registration date and positive values after).
   5. The 'location' column is converted to just the country code.
   6. The 'power' column is split into 'power kW' and 'power HP' columns and the original 'power' column is dropped.
   7. The 'mileage' column is converted from a string representation of the mileage to a float.
@@ -34,7 +34,7 @@ if __name__ == "__main__":
 
     # convert first registration date from e.g. '03/2017' to datetime and then to number of days since the first registration available in the dataset
     df["first registration"] = pd.to_datetime(df["first registration"], format="%m/%Y", errors="coerce") # parse the date
-    df["first registration"] = (df["first registration"] - df["first registration"].min()).dt.days       # convert to number of days
+    df["first registration"] = (df["first registration"] - df["first registration"].mean()).dt.days      # convert to number of days
 
     # take just the country code from the location
     df["location"] = df["location"].str.split().str[-1]

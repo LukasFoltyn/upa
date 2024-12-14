@@ -36,10 +36,10 @@ location              |    string    | Höhenstraße 10 , 70736 Fellbach, DE
 Before some kind of initial data analysis, we use the `preprocess.py` script to prepocess the data in such way so it makes the analysis easier. We applied following adjustments:
 1. The 'url' column is dropped.
 2. A new column 'manufacturer' is created by extracting the first word (the first word of a the manufacturer name) from the 
-'model' column and the original 'model' column is dropped.
+   'model' column and the original 'model' column is dropped.
 3. The 'price' column is converted text representation of the price to an integer and the column is renamed to 'price eur'.
-4. The 'first registration' column is converted from a string representation of a date to the number of days since the first 
-registration available in the dataset.
+4. The 'first registration' column is converted from a string representation of a date to the number of days from the mean 
+   first registration (negative values mean before the mean registration date and positive values after).
 5. The 'location' column is converted to just the country code.
 6. The 'power' column is split into 'power kW' and 'power HP' columns and the original 'power' column is dropped.
 7. The 'mileage' column is converted from a string representation of the mileage to a float.
@@ -64,7 +64,13 @@ location              |    string    | DE
 ```
 
 ## Outliers Removal
-The `outliers.py` first analyzes outliers by different metrics (IQR, 2 standard deviations, 3 standard deviations) and then removes them from according to the 3 standard deviations metric. We have opted for this metric because our dataset is not large enough to remove unnecessary many data points.
+The `outliers.py` first analyzes outliers by different metrics (IQR, 2 standard deviations, 3 standard deviations) and then removes them from according to the 3 standard deviations metric. We have opted for this metric because our dataset is not large enough to remove unnecessary many data points. The following plots depict how many values would be removed by each metric:
+* 1.5 IQR metric - data points below the lower whisker and above the upper whisker would be removed:  
+  ![1.5 IQR](boxplot_outliers_1.5IQR.png)
+* 2 standard deviations metric - data points outside the red dashed lines would be removed:  
+  ![2 standard deviations](histogram_outliers_2std.png)
+* 3 standard deviations metric - data points outside the red dashed lines would be removed:
+  ![3 standard deviations](histogram_outliers_3std.png)
 
 ## Missing Value Imputation
 Our data do not have any missing values after removing the outliers. However, we have developed the `missing_value_imputation.py` script that would impute missing values using several techniques:
@@ -74,7 +80,37 @@ Our data do not have any missing values after removing the outliers. However, we
 * imputing missing numerical values using a linear regression model fitted on other highly correlated attributes, e.g., see the imputation of 'mileage' based on the 'first registration' attribute.
 
 ## Correlation Analysis
-TODO
+First, we have compute the correlations and associations with our target variable 'price eur'. These are the results:
+```
+Correlations with the target variable 'price':
+first registration    0.780712
+power HP              0.547851
+power kW              0.547347
+mileage              -0.476929
+```
+Correlations shown graphically using scatter plots:
+![scatter correlation](scatter_plot_correlations.png)
+
+```
+Associations with the target variable 'price':
+manufacturer    0.512607
+fuel type       0.375981
+gearbox         0.236548
+color           0.108976
+location        0.126775
+```
+
+Based on these results, we can divide the columns as follows:
+* Uncorrelated/unassociated (columns to potentially drop) columns: 'color', 'location'
+* Weakly correlated/associated columns: 'mileage', 'fuel type', 'gearbox'
+* Moderately correlated/associated columns: 'power HP', 'power kW', 'manufacturer'
+* Strongly correlated/associated columns: 'first registration'
+
+In many machine learning tasks removing the uncorrelated/unassociated columns can improve the performance of the model. However, in our case, we will keep all columns for the sake of the analysis.
+
+Second, we have computed the correlation matrix between the predictors.
+TODO describe the results
+
 
 ## Value Analysis
 To laverage the capabilities of the [pandas](https://pandas.pydata.org/) library, we can split the dataset into categorical and numerical attributes subsets on which we can apply `describe` function that provides us with the main descriptive characteristics for each attribute. We get following summary:
