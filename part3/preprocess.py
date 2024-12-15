@@ -8,7 +8,7 @@ The following steps are performed:
   'model' column and the original 'model' column is dropped.
   3. The 'price' column is converted text representation of the price to an integer and the column is renamed to 'price eur'.
   4. The 'first registration' column is converted from a string representation of a date to the number of days from the mean 
-     first registration (negative values mean before the mean registration date and positive values after).
+     first registration (negative values before the mean registration date and positive values after).
   5. The 'location' column is converted to just the country code.
   6. The 'power' column is split into 'power kW' and 'power HP' columns and the original 'power' column is dropped.
   7. The 'mileage' column is converted from a string representation of the mileage to a float.
@@ -32,7 +32,7 @@ if __name__ == "__main__":
     df["price"] = df["price"].str.replace(r"[^\d]", "", regex=True).astype(int) # remove non-digit characters and convert to integer
     df.rename(columns={"price": "price eur"}, inplace=True)
 
-    # convert first registration date from e.g. '03/2017' to datetime and then to number of days since the first registration available in the dataset
+    # convert first registration date from e.g. '03/2017' to datetime and then to number of days from the 'first registration' mean
     df["first registration"] = pd.to_datetime(df["first registration"], format="%m/%Y", errors="coerce") # parse the date
     df["first registration"] = (df["first registration"] - df["first registration"].mean()).dt.days      # convert to number of days
 

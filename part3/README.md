@@ -40,7 +40,7 @@ Before some kind of initial data analysis, we use the `preprocess.py` script to 
    'model' column and the original 'model' column is dropped.
 3. The 'price' column is converted text representation of the price to an integer and the column is renamed to 'price eur'.
 4. The 'first registration' column is converted from a string representation of a date to the number of days from the mean 
-   first registration (negative values mean before the mean registration date and positive values after).
+   first registration (negative values before the mean registration date and positive values after).
 5. The 'location' column is converted to just the country code.
 6. The 'power' column is split into 'power kW' and 'power HP' columns and the original 'power' column is dropped.
 7. The 'mileage' column is converted from a string representation of the mileage to a float.
@@ -107,22 +107,23 @@ top      Volkswagen  Gasoline  Manual  Black       DE
 freq             19        69      90     40       43
 ```
 
-To get even more detailed look into the distributions of given attributes and their values, we used histogram plots for both numerical and categorical attributes. The results can be seen in the figures below.
+To get even more detailed look into the distributions of given attributes and their values, we used histogram plots for both numerical and categorical attributes.
+For numerical attributes we also added a violin plot, where the shape of the underlying distribution may be even clearer to see. The results can be seen in the figures below.
 
 ![numerical_hist](numerical_attributes_histograms.png)
 
-**TODO describe the plots**
-
 ![numerical_violin](numerical_attributes_violin.png)
 
-**TODO describe the plots** (skewness?)
+Starting with the positively skewed price distribution we can see that most of the cars are selling at lower prices which should not be surprising as we are dealing with the usual car dealership. Both, the mileage and the first registration attributes seems to be following a normal distribution. Comparing the power Kw and power HP attributes, their
+distributions are indentical in shape, which should be the case as these attributes basically describes the same thing.
+
 
 ![categorical](categorical_attributes_histograms.png)
 
-**TODO describe the plots**
+Here we can see that the dataset is skewed toward a few dominant categories within each attribute. Alternative fuel types, less common colors, and gearbox options like semi-automatic may have limited representation, which could impact the trained model if these attributes are important. However, in the correlation part of this document, we come to the conclusion that these attributes won't be as important in the price predicton as others. We can be also fairly certain, even though we are not experts, that the dataset represents the reality quite well, e.g. when a new "prediction" sample comes, it'll be likely a car made by Volkswagen.
 
 ## Correlation Analysis
-First, we have compute the correlations and associations with our target variable 'price eur'. These are the results:
+First, we have computed the correlations and associations with our target variable 'price eur'. These are the results:
 ```
 Correlations of numerical attributes with the target variable 'price':
 first registration    0.780712
@@ -192,4 +193,6 @@ We can clearly see that the 'power HP' and 'power kW' columns are perfectly corr
   ```
 
   To normalize numerical attributes into the range $[0, 1]$, we use a standard equation:
-  $$x_n = {x_n - min(x_1, x_2, \dots, x_N) \over max(x_1, x_2, \dots, x_N) - min(x_1, x_2, \dots, x_N)}$$
+  $$x_n = {x_n - \min(x_1, x_2, \dots, x_N) \over \max(x_1, x_2, \dots, x_N) - \min(x_1, x_2, \dots, x_N)}$$
+
+It is also important to note, that all the normalization parameters (in our case $\min, \max$) obtained on the training data should be kept for later scaling of newly incoming data used for prediction. 

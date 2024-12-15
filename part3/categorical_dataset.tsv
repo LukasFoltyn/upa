@@ -1,142 +1,142 @@
 price eur	manufacturer	fuel type	gearbox	mileage	first registration	color	location	power HP
-cheap	Skoda	Diesel	Manual	D		Silver	BE	medium
-cheap	Ford	Gasoline	Manual	C		Grey	DE	medium
-moderate	Ford	Gasoline	Manual	C		Blue	DE	high
-cheap	Volkswagen	Diesel	Manual	C		Blue	DE	medium
-moderate	Audi	Diesel	Automatic	D	old	Black	IT	medium
-moderate	BMW	Gasoline	Manual	B	old	Grey	DE	medium
-cheap	Opel	Gasoline	Manual	C		Green	NL	low
-cheap	BMW	Gasoline	Manual	D		Green	DE	high
-moderate	Jaguar	Diesel	Automatic	B	old	Grey	BE	high
-cheap	Volkswagen	Gasoline	Manual	D		Red	DE	medium
-cheap	Citroen	Gasoline	Automatic	C		Blue	NL	medium
-cheap	Opel	Gasoline	Manual	D		Grey	NL	medium
-cheap	Volkswagen	Gasoline	Manual	C		Blue	DE	medium
-cheap	Hyundai	Gasoline	Manual	D		Black	NL	medium
-moderate	Volkswagen	Gasoline	Manual	B		Blue	DE	high
-moderate	BMW	Gasoline	Automatic	D	old	Grey	DE	high
-moderate	Volkswagen	Diesel	Automatic	D	old	Grey	BE	medium
-cheap	Opel	Diesel	Manual	D		Gold	BE	medium
-cheap	Ford	Gasoline	Manual	C		Grey	DE	medium
-cheap	Ford	Diesel	Manual	D	old	Grey	BE	medium
-cheap	Nissan	Gasoline	Manual	B		Black	BE	low
-cheap	Kia	Gasoline	Manual	D		Black	NL	low
-cheap	Fiat	Diesel	Manual	C		Grey	NL	medium
-cheap	Citroen	Gasoline	Manual	C		Black	DE	low
-moderate	Mercedes-Benz	Diesel	Manual	C	old	Red	BE	medium
-cheap	Audi	Diesel	Manual	D		Black	IT	high
-moderate	Volkswagen	Gasoline	Manual	C		Black	NL	high
-expensive	Opel	Gasoline	Automatic	B	old	Black	BE	medium
-moderate	Volkswagen	Gasoline	Manual	D	old	Black	DE	medium
-cheap	Ford	Gasoline	Manual	C		Grey	NL	medium
-moderate	Ford	Gasoline	Manual	B		Black	NL	medium
-moderate	Audi	Diesel	Automatic	D		Black	DE	high
-moderate	Volvo	Diesel	Manual	C		Grey	BE	medium
-moderate	Volkswagen	Diesel	Manual	B	old	Grey	AT	medium
-moderate	Jaguar	Diesel	Automatic	B	old	Black	BE	high
-moderate	Volkswagen	Diesel	Manual	D	old	Grey	BE	medium
-cheap	Skoda	Diesel	Manual	D		Silver	BE	medium
-moderate	Hyundai	Gasoline	Manual	B	old	Grey	BE	medium
-moderate	Mercedes-Benz	Diesel	Manual	D		Silver	BE	medium
-luxury	Mercedes-Benz	Diesel	Automatic	B	old	White	IT	high
-moderate	Toyota	Electric/Gasoline	Automatic	B	old	White	DE	medium
-moderate	Opel	Gasoline	Manual	C		Grey	NL	medium
-cheap	Mercedes-Benz	Gasoline	Automatic	D		Black	NL	high
-moderate	Mercedes-Benz	Diesel	Manual	D	old	Grey	BE	medium
-cheap	Mitsubishi	Gasoline	Manual	C		Blue	NL	medium
-moderate	Honda	Diesel	Manual	C		Silver	DE	medium
-expensive	Jaguar	Diesel	Automatic	B	old	Black	BE	high
-moderate	Citroen	Gasoline	Automatic	A		Grey	NL	medium
-moderate	Mazda	Diesel	Manual	D	old	Blue	IT	medium
-moderate	Volkswagen	Diesel	Manual	B	old	Grey	IT	medium
-moderate	BMW	Gasoline	Automatic	C		Grey	NL	high
-cheap	Mercedes-Benz	Diesel	Automatic	D		Silver	DE	high
-moderate	Hyundai	Gasoline	Manual	B	old	White	BE	medium
-cheap	Mercedes-Benz	Gasoline	Automatic	D		Grey	NL	medium
-cheap	Toyota	Gasoline	Manual	C		Red	DE	low
-moderate	Ford	Gasoline	Manual	C		Blue	DE	high
-luxury	Peugeot	Electric/Gasoline	Automatic	A	recent	Black	IT	medium
-cheap	Volkswagen	Gasoline	Manual	B		Black	DE	low
-moderate	Peugeot	Gasoline	Automatic	B		Red	BE	high
-cheap	Volvo	Gasoline	Manual	B		Green	BE	medium
-moderate	Volkswagen	Diesel	Automatic	B		Silver	DE	medium
-expensive	Volvo	Diesel	Automatic	B	old	Black	IT	high
-moderate	Citroen	Gasoline	Manual	A		Grey	BE	low
-moderate	Citroen	Diesel	Manual	C	old	Grey	DE	medium
-cheap	Nissan	Gasoline	Manual	D		Blue	DE	medium
+cheap	Skoda	Diesel	Manual	D	old	Silver	BE	medium
+cheap	Ford	Gasoline	Manual	C	old	Grey	DE	medium
+moderate	Ford	Gasoline	Manual	C	old	Blue	DE	high
+cheap	Volkswagen	Diesel	Manual	C	old	Blue	DE	medium
+moderate	Audi	Diesel	Automatic	D	recent	Black	IT	medium
+moderate	BMW	Gasoline	Manual	B	recent	Grey	DE	medium
+cheap	Opel	Gasoline	Manual	C	old	Green	NL	low
+cheap	BMW	Gasoline	Manual	D	old	Green	DE	high
+moderate	Jaguar	Diesel	Automatic	B	recent	Grey	BE	high
+cheap	Volkswagen	Gasoline	Manual	D	old	Red	DE	medium
+cheap	Citroen	Gasoline	Automatic	C	old	Blue	NL	medium
+cheap	Opel	Gasoline	Manual	D	old	Grey	NL	medium
+cheap	Volkswagen	Gasoline	Manual	C	old	Blue	DE	medium
+cheap	Hyundai	Gasoline	Manual	D	old	Black	NL	medium
+moderate	Volkswagen	Gasoline	Manual	B	old	Blue	DE	high
+moderate	BMW	Gasoline	Automatic	D	recent	Grey	DE	high
+moderate	Volkswagen	Diesel	Automatic	D	recent	Grey	BE	medium
+cheap	Opel	Diesel	Manual	D	old	Gold	BE	medium
+cheap	Ford	Gasoline	Manual	C	old	Grey	DE	medium
+cheap	Ford	Diesel	Manual	D	recent	Grey	BE	medium
+cheap	Nissan	Gasoline	Manual	B	old	Black	BE	low
+cheap	Kia	Gasoline	Manual	D	old	Black	NL	low
+cheap	Fiat	Diesel	Manual	C	old	Grey	NL	medium
+cheap	Citroen	Gasoline	Manual	C	old	Black	DE	low
+moderate	Mercedes-Benz	Diesel	Manual	C	recent	Red	BE	medium
+cheap	Audi	Diesel	Manual	D	old	Black	IT	high
+moderate	Volkswagen	Gasoline	Manual	C	old	Black	NL	high
+expensive	Opel	Gasoline	Automatic	B	recent	Black	BE	medium
+moderate	Volkswagen	Gasoline	Manual	D	recent	Black	DE	medium
+cheap	Ford	Gasoline	Manual	C	old	Grey	NL	medium
+moderate	Ford	Gasoline	Manual	B	old	Black	NL	medium
+moderate	Audi	Diesel	Automatic	D	old	Black	DE	high
+moderate	Volvo	Diesel	Manual	C	old	Grey	BE	medium
+moderate	Volkswagen	Diesel	Manual	B	recent	Grey	AT	medium
+moderate	Jaguar	Diesel	Automatic	B	recent	Black	BE	high
+moderate	Volkswagen	Diesel	Manual	D	recent	Grey	BE	medium
+cheap	Skoda	Diesel	Manual	D	old	Silver	BE	medium
+moderate	Hyundai	Gasoline	Manual	B	recent	Grey	BE	medium
+moderate	Mercedes-Benz	Diesel	Manual	D	old	Silver	BE	medium
+luxury	Mercedes-Benz	Diesel	Automatic	B	recent	White	IT	high
+moderate	Toyota	Electric/Gasoline	Automatic	B	recent	White	DE	medium
+moderate	Opel	Gasoline	Manual	C	old	Grey	NL	medium
+cheap	Mercedes-Benz	Gasoline	Automatic	D	old	Black	NL	high
+moderate	Mercedes-Benz	Diesel	Manual	D	recent	Grey	BE	medium
+cheap	Mitsubishi	Gasoline	Manual	C	old	Blue	NL	medium
+moderate	Honda	Diesel	Manual	C	old	Silver	DE	medium
+expensive	Jaguar	Diesel	Automatic	B	recent	Black	BE	high
+moderate	Citroen	Gasoline	Automatic	A	old	Grey	NL	medium
+moderate	Mazda	Diesel	Manual	D	recent	Blue	IT	medium
+moderate	Volkswagen	Diesel	Manual	B	recent	Grey	IT	medium
+moderate	BMW	Gasoline	Automatic	C	old	Grey	NL	high
+cheap	Mercedes-Benz	Diesel	Automatic	D	old	Silver	DE	high
+moderate	Hyundai	Gasoline	Manual	B	recent	White	BE	medium
+cheap	Mercedes-Benz	Gasoline	Automatic	D	old	Grey	NL	medium
+cheap	Toyota	Gasoline	Manual	C	old	Red	DE	low
+moderate	Ford	Gasoline	Manual	C	old	Blue	DE	high
+luxury	Peugeot	Electric/Gasoline	Automatic	A	sota	Black	IT	medium
+cheap	Volkswagen	Gasoline	Manual	B	old	Black	DE	low
+moderate	Peugeot	Gasoline	Automatic	B	old	Red	BE	high
+cheap	Volvo	Gasoline	Manual	B	old	Green	BE	medium
+moderate	Volkswagen	Diesel	Automatic	B	old	Silver	DE	medium
+expensive	Volvo	Diesel	Automatic	B	recent	Black	IT	high
+moderate	Citroen	Gasoline	Manual	A	old	Grey	BE	low
+moderate	Citroen	Diesel	Manual	C	recent	Grey	DE	medium
+cheap	Nissan	Gasoline	Manual	D	old	Blue	DE	medium
 luxury	CUPRA	Electric/Gasoline	Automatic	A	recent	Grey	DE	high
-expensive	BMW	Gasoline	Automatic	B	old	Black	NL	high
-cheap	Ford	Diesel	Manual	C		Black	IT	low
-cheap	Volkswagen	Diesel	Automatic	D		Grey	DE	medium
-cheap	Renault	Gasoline	Manual	A		White	NL	low
-luxury	BMW	Diesel	Automatic	B	old	Black	BE	high
-cheap	Opel	Gasoline	Manual	C		Black	DE	medium
-moderate	BMW	Diesel	Manual	C	old	Orange	BE	medium
-cheap	Opel	Gasoline	Manual	B		Blue	BE	medium
-cheap	Volkswagen	Diesel	Manual	C		Blue	DE	medium
-luxury	Peugeot	Diesel	Automatic	A	recent	Grey	IT	medium
-moderate	BMW	Gasoline	Automatic	D		Black	NL	high
-expensive	BMW	Diesel	Automatic	B	old	Grey	IT	high
-moderate	Ford	Gasoline	Manual	B		White	NL	medium
-expensive	MG	Electric/Gasoline	Automatic	A	recent	Gold	IT	medium
-expensive	Land	Diesel	Automatic	B	old	Black	BE	medium
-cheap	Citroen	Gasoline	Manual	B		Red	NL	low
-moderate	Ford	Gasoline	Manual	D	old	Red	NL	medium
-cheap	Citroen	Gasoline	Automatic	C		Blue	NL	medium
+expensive	BMW	Gasoline	Automatic	B	recent	Black	NL	high
+cheap	Ford	Diesel	Manual	C	old	Black	IT	low
+cheap	Volkswagen	Diesel	Automatic	D	old	Grey	DE	medium
+cheap	Renault	Gasoline	Manual	A	old	White	NL	low
+luxury	BMW	Diesel	Automatic	B	recent	Black	BE	high
+cheap	Opel	Gasoline	Manual	C	old	Black	DE	medium
+moderate	BMW	Diesel	Manual	C	recent	Orange	BE	medium
+cheap	Opel	Gasoline	Manual	B	old	Blue	BE	medium
+cheap	Volkswagen	Diesel	Manual	C	old	Blue	DE	medium
+luxury	Peugeot	Diesel	Automatic	A	sota	Grey	IT	medium
+moderate	BMW	Gasoline	Automatic	D	old	Black	NL	high
+expensive	BMW	Diesel	Automatic	B	recent	Grey	IT	high
+moderate	Ford	Gasoline	Manual	B	old	White	NL	medium
+expensive	MG	Electric/Gasoline	Automatic	A	sota	Gold	IT	medium
+expensive	Land	Diesel	Automatic	B	recent	Black	BE	medium
+cheap	Citroen	Gasoline	Manual	B	old	Red	NL	low
+moderate	Ford	Gasoline	Manual	D	recent	Red	NL	medium
+cheap	Citroen	Gasoline	Automatic	C	old	Blue	NL	medium
 moderate	Fiat	Diesel	Manual	B	recent	Brown	IT	medium
-moderate	Fiat	Diesel	Manual	B	old	Grey	IT	medium
-cheap	Renault	Gasoline	Automatic	D		Green	BE	medium
+moderate	Fiat	Diesel	Manual	B	recent	Grey	IT	medium
+cheap	Renault	Gasoline	Automatic	D	old	Green	BE	medium
 moderate	Opel	Gasoline	Manual	A	recent	White	IT	medium
-moderate	Jaguar	Diesel	Automatic	B	old	Grey	IT	high
-cheap	Fiat	Gasoline	Manual	D		Black	NL	medium
-moderate	BMW	Diesel	Manual	D		Black	BE	medium
-moderate	Audi	Diesel	Manual	B	old	Black	BE	medium
-expensive	Alfa	Diesel	Manual	C	old	Red	IT	high
-cheap	Lancia	Diesel	Manual	D		Black	BE	medium
-cheap	Skoda	Gasoline	Manual	B		Grey	DE	low
+moderate	Jaguar	Diesel	Automatic	B	recent	Grey	IT	high
+cheap	Fiat	Gasoline	Manual	D	old	Black	NL	medium
+moderate	BMW	Diesel	Manual	D	old	Black	BE	medium
+moderate	Audi	Diesel	Manual	B	recent	Black	BE	medium
+expensive	Alfa	Diesel	Manual	C	recent	Red	IT	high
+cheap	Lancia	Diesel	Manual	D	old	Black	BE	medium
+cheap	Skoda	Gasoline	Manual	B	old	Grey	DE	low
 expensive	Peugeot	Gasoline	Automatic	B	recent	Black	DE	medium
-cheap	Hyundai	LPG	Manual	B		White	IT	low
-cheap	Opel	Diesel	Manual	C		Grey	IT	medium
-moderate	Volvo	Diesel	Manual	D		Black	DE	medium
-cheap	Nissan	Gasoline	Manual	B		Silver	DE	low
-moderate	BMW	Diesel	Manual	B		Black	DE	medium
-moderate	Hyundai	Diesel	Manual	B	old	Black	BE	medium
-cheap	Toyota	Gasoline	Manual	D		White	DE	low
-moderate	Fiat	Gasoline	Manual	B		Silver	IT	medium
-luxury	Tesla	Electric	Automatic	A	recent	Black	BE	high
-moderate	Jeep	Diesel	Manual	D	old	Silver	DE	medium
-cheap	smart	Gasoline	Automatic	B		Black	DE	low
-moderate	Toyota	Gasoline	Manual	B	old	Red	BE	medium
-moderate	Volkswagen	Diesel	Manual	C		Black	DE	medium
-cheap	Fiat	Gasoline	Manual	B		Silver	IT	medium
+cheap	Hyundai	LPG	Manual	B	old	White	IT	low
+cheap	Opel	Diesel	Manual	C	old	Grey	IT	medium
+moderate	Volvo	Diesel	Manual	D	old	Black	DE	medium
+cheap	Nissan	Gasoline	Manual	B	old	Silver	DE	low
+moderate	BMW	Diesel	Manual	B	old	Black	DE	medium
+moderate	Hyundai	Diesel	Manual	B	recent	Black	BE	medium
+cheap	Toyota	Gasoline	Manual	D	old	White	DE	low
+moderate	Fiat	Gasoline	Manual	B	old	Silver	IT	medium
+luxury	Tesla	Electric	Automatic	A	sota	Black	BE	high
+moderate	Jeep	Diesel	Manual	D	recent	Silver	DE	medium
+cheap	smart	Gasoline	Automatic	B	old	Black	DE	low
+moderate	Toyota	Gasoline	Manual	B	recent	Red	BE	medium
+moderate	Volkswagen	Diesel	Manual	C	old	Black	DE	medium
+cheap	Fiat	Gasoline	Manual	B	old	Silver	IT	medium
 expensive	Peugeot	Diesel	Automatic	B	recent	Orange	IT	medium
-moderate	Volkswagen	Gasoline	Manual	A		Red	DE	low
-moderate	Audi	Diesel	Automatic	D	old	Black	IT	medium
-moderate	Renault	Diesel	Manual	B		Grey	BE	medium
-expensive	Volkswagen	Diesel	Automatic	D	old	White	BE	medium
-moderate	BMW	Diesel	Manual	C	old	White	IT	medium
-expensive	Peugeot	Gasoline	Manual	B	old	Black	BE	medium
-cheap	Renault	Diesel	Automatic	D		Blue	BE	high
-moderate	Audi	Diesel	Manual	C	old	White	IT	medium
-moderate	Kia	Gasoline	Manual	A	recent	Grey	IT	low
-moderate	Subaru	Diesel	Manual	D	old	Silver	DE	medium
-moderate	Volvo	Diesel	Semi-automatic	C	old	Blue	IT	medium
-moderate	Citroen	Diesel	Manual	B	old	Grey	BE	medium
-moderate	Mazda	Diesel	Automatic	C	old	Red	DE	high
-expensive	Peugeot	Gasoline	Manual	B	old	Blue	BE	medium
-moderate	Skoda	Gasoline	Automatic	B	old	White	DE	medium
-expensive	Audi	Diesel	Automatic	C	old	White	DE	high
-expensive	Volkswagen	Gasoline	Automatic	D	old	Black	NL	high
-moderate	Renault	Gasoline	Automatic	B	old	Grey	NL	medium
-moderate	Peugeot	Gasoline	Manual	C	old	White	NL	medium
-cheap	Citroen	Gasoline	Automatic	D		Blue	NL	medium
-moderate	BMW	Gasoline	Manual	B	old	Grey	DE	medium
-moderate	Renault	Diesel	Automatic	B	old	Grey	BE	high
+moderate	Volkswagen	Gasoline	Manual	A	old	Red	DE	low
+moderate	Audi	Diesel	Automatic	D	recent	Black	IT	medium
+moderate	Renault	Diesel	Manual	B	old	Grey	BE	medium
+expensive	Volkswagen	Diesel	Automatic	D	recent	White	BE	medium
+moderate	BMW	Diesel	Manual	C	recent	White	IT	medium
+expensive	Peugeot	Gasoline	Manual	B	recent	Black	BE	medium
+cheap	Renault	Diesel	Automatic	D	old	Blue	BE	high
+moderate	Audi	Diesel	Manual	C	recent	White	IT	medium
+moderate	Kia	Gasoline	Manual	A	sota	Grey	IT	low
+moderate	Subaru	Diesel	Manual	D	recent	Silver	DE	medium
+moderate	Volvo	Diesel	Semi-automatic	C	recent	Blue	IT	medium
+moderate	Citroen	Diesel	Manual	B	recent	Grey	BE	medium
+moderate	Mazda	Diesel	Automatic	C	recent	Red	DE	high
+expensive	Peugeot	Gasoline	Manual	B	recent	Blue	BE	medium
+moderate	Skoda	Gasoline	Automatic	B	recent	White	DE	medium
+expensive	Audi	Diesel	Automatic	C	recent	White	DE	high
+expensive	Volkswagen	Gasoline	Automatic	D	recent	Black	NL	high
+moderate	Renault	Gasoline	Automatic	B	recent	Grey	NL	medium
+moderate	Peugeot	Gasoline	Manual	C	recent	White	NL	medium
+cheap	Citroen	Gasoline	Automatic	D	old	Blue	NL	medium
+moderate	BMW	Gasoline	Manual	B	recent	Grey	DE	medium
+moderate	Renault	Diesel	Automatic	B	recent	Grey	BE	high
 luxury	Tesla	Electric	Automatic	B	recent	Blue	NL	high
-expensive	Volvo	Diesel	Automatic	D	old	Blue	BE	high
-moderate	Ford	Gasoline	Manual	B	old	Grey	DE	medium
-moderate	Opel	Gasoline	Manual	B	old	Black	BE	medium
-expensive	Abarth	Gasoline	Manual	B		Black	IT	high
-expensive	EVO	LPG	Manual	A	recent	White	IT	medium
+expensive	Volvo	Diesel	Automatic	D	recent	Blue	BE	high
+moderate	Ford	Gasoline	Manual	B	recent	Grey	DE	medium
+moderate	Opel	Gasoline	Manual	B	recent	Black	BE	medium
+expensive	Abarth	Gasoline	Manual	B	old	Black	IT	high
+expensive	EVO	LPG	Manual	A	sota	White	IT	medium
 luxury	Volkswagen	Electric	Automatic	A	recent	Black	DE	high
-moderate	BMW	Diesel	Automatic	B	old	Blue	BE	medium
+moderate	BMW	Diesel	Automatic	B	recent	Blue	BE	medium

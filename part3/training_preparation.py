@@ -49,7 +49,7 @@ if __name__ == "__main__":
             ["A", "B", "C", "D"],
         ),
         "first registration": (
-            [0, 2500, 7500, float("inf")],
+            [float("-inf"), 0, 3500, float("inf")],
             ["old", "recent", "sota"],
         ),
         "power HP": (
