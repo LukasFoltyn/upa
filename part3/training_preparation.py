@@ -33,7 +33,7 @@ def label_encode(df: pd.DataFrame):
 
 
 if __name__ == "__main__":
-    df = pd.read_csv("data_cleaned_no_outliers.tsv", sep="\t")
+    df = pd.read_csv("data_cleaned_no_outliers_no_power_kW.tsv", sep="\t")
 
     num_dataset, encoders = label_encode(normalize(df.copy()))
     num_dataset.to_csv("numerical_dataset.tsv", sep="\t", index=False)
@@ -52,7 +52,7 @@ if __name__ == "__main__":
             [0, 2500, 7500, float("inf")],
             ["old", "recent", "sota"],
         ),
-        "power kW": (
+        "power HP": (
             [0, 75, 150, float("inf")],
             ["low", "medium", "high"],
         ),

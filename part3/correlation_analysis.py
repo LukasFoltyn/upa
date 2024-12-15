@@ -32,7 +32,7 @@ if __name__ == "__main__":
 
     # compute the correlation of the numerical columns with the target variable 'price'
     correlations = df[NUMERICAL_COLUMNS[1:]].corrwith(df["price eur"]).sort_values(ascending=False)
-    print("Correlations with the target variable 'price':")
+    print("Correlations of numerical attributes with the target variable 'price':")
     print(correlations)
 
     # create scatter plots for the numerical columns
@@ -41,15 +41,16 @@ if __name__ == "__main__":
         axes[i // 2, i % 2].scatter(df[column], df["price eur"], alpha=0.5)
         axes[i // 2, i % 2].set_xlabel(column + unit)
         axes[i // 2, i % 2].set_ylabel("price eur")
+    figure.suptitle("Scatter plots correlation with the target variable 'price'")
     plt.tight_layout()
     plt.savefig("scatter_plot_correlations.png")
     plt.show(block=False)
-    plt.pause(5)
+    plt.pause(3)
     plt.close()
 
     # compute the association of the categorical columns with the target variable 'price'
     associations = pd.Series([correlation_ratio(df[column], df["price eur"]) for column in CATEGORICAL_COLUMNS], index=CATEGORICAL_COLUMNS)
-    print("\nAssociations with the target variable 'price':")
+    print("\nAssociations of categorical attributes with the target variable 'price':")
     print(associations)
 
     thresholds = {
@@ -75,7 +76,7 @@ if __name__ == "__main__":
     
     # plot 2 heatmaps for the correlation and association
     fig, axes = plt.subplots(1, 2, figsize=(12, 8))
-    for ax, data, title in zip(axes, [correlations, associations], ["Correlation", "Association"]):
+    for ax, data, title in zip(axes, [correlations, associations], ["Correlations", "Associations"]):
         ax.matshow(data, cmap="coolwarm")
         # add the correlation/association values to the heatmap
         for i in range(len(data)):
@@ -86,11 +87,13 @@ if __name__ == "__main__":
         ax.set_xticklabels(data.columns)
         ax.set_yticklabels(data.index)
         ax.set_title(title)
+    fig.suptitle("Correlation and association heatmaps")
     plt.tight_layout()
     plt.savefig("correlation_association_heatmaps.png")
     plt.show(block=False)
-    plt.pause(5)
+    plt.pause(3)
     plt.close()
-
-    # TODO do only categorical columns against each other
     
+    # remove 'power kW' column as it is perfectly correlated with 'power HP'
+    df.drop(columns=["power kW"], inplace=True)
+    df.to_csv("data_cleaned_no_outliers_no_power_kW.tsv", sep='\t', index=False)

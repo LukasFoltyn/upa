@@ -22,18 +22,41 @@ if __name__ == "__main__":
     fig, axes = plt.subplots(figsize=(12, 8))
     axes = df_numerical.hist(bins=25, grid=False, edgecolor="black", color="skyblue", ax=axes)
     for ax in axes.flatten():
-        ax.set_ylabel("Frequency")
+        ax.set_ylabel("Count")
         ax.set_xlabel(None)
+    fig.suptitle("Histograms of numerical attributes")
     plt.tight_layout()
     plt.savefig("numerical_attributes_histograms.png")
     plt.show(block=False)
-    plt.pause(5)
+    plt.pause(3)
+    plt.close()
+
+    # plot boxplots of the numerical attributes
+    n_num = df_numerical.shape[1]
+    fig, axes = plt.subplots(n_num // 2, int(math.ceil(n_num / 2)), figsize=(12, 8))
+    axes = axes.flatten()
+
+    # remove the empty plots from the grid
+    for i in range(n_num, len(axes)):
+        fig.delaxes(axes[i])
+
+    # plot the boxplots of each numerical attribute
+    for ax, num_attribute in zip(axes, df_numerical.columns):
+        ax.violinplot(df[num_attribute], showmeans=True)
+        ax.set_title(f"{num_attribute}")
+        ax.set_ylabel(None)
+        ax.set_xlabel(None)
+
+    fig.suptitle("Violin plot of numerical attributes")
+    plt.tight_layout()
+    plt.savefig("numerical_attributes_violin.png")
+    plt.show(block=False)
+    plt.pause(3)
     plt.close()
 
     # plot distributions of the CATEGORICAL ATTRIBUTES
     n_cat = df_categorical.shape[1]
     fig, axes = plt.subplots(n_cat // 2, int(math.ceil(n_cat / 2)), figsize=(12, 8))
-
     axes = axes.flatten()
 
     # remove the empty plots from the grid
@@ -44,11 +67,12 @@ if __name__ == "__main__":
     for ax, cat_attribute in zip(axes, df_categorical.columns):
         df[cat_attribute].value_counts().plot(ax=ax, kind="bar", color="skyblue", edgecolor="black")
         ax.set_title(f"{cat_attribute}")
-        ax.set_ylabel("Frequency")
+        ax.set_ylabel("Count")
         ax.set_xlabel(None)
 
+    fig.suptitle("Counts of categorical attributes")
     plt.tight_layout()
     plt.savefig("categorical_attributes_histograms.png")
     plt.show(block=False)
-    plt.pause(5)
+    plt.pause(3)
     plt.close()

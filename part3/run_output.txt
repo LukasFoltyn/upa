@@ -42,6 +42,26 @@ dtype: int64
 
 Total number of missing values: 0
 
+Correlations of numerical attributes with the target variable 'price':
+first registration    0.780712
+power HP              0.547851
+power kW              0.547347
+mileage              -0.476929
+dtype: float64
+
+Associations of categorical attributes with the target variable 'price':
+manufacturer    0.512607
+fuel type       0.375981
+gearbox         0.236548
+color           0.108976
+location        0.126775
+dtype: float64
+
+Uncorrelated/unassociated (columns to potentially drop) columns: color, location
+Weakly correlated/associated columns: mileage, fuel type, gearbox
+Moderately correlated/associated columns: power HP, power kW, manufacturer
+Strongly correlated/associated columns: first registration
+
 --------------------- Value analysis of the numerical columns ---------------------
 
           price eur       mileage  first registration    power kW    power HP
@@ -61,22 +81,5 @@ count           141       141     141    141      141
 unique           31         5       3     10        5
 top      Volkswagen  Gasoline  Manual  Black       DE
 freq             19        69      90     40       43
-
-Correlations with the target variable 'price':
-first registration    0.780712
-power HP              0.547851
-power kW              0.547347
-mileage              -0.476929
-dtype: float64
-
-Associations with the target variable 'price':
-manufacturer    0.512607
-fuel type       0.375981
-gearbox         0.236548
-color           0.108976
-location        0.126775
-dtype: float64
-
-Columns to potentially drop: gearbox, color, location
 
 

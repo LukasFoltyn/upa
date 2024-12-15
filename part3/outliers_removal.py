@@ -40,7 +40,7 @@ if __name__ == "__main__":
     plt.tight_layout()
     plt.savefig("boxplot_outliers_1.5IQR.png")
     plt.show(block=False)
-    plt.pause(5)
+    plt.pause(3)
     plt.close()
 
 
@@ -79,7 +79,7 @@ if __name__ == "__main__":
     plt.tight_layout()
     plt.savefig("histogram_outliers_2std.png")
     plt.show(block=False)
-    plt.pause(5)
+    plt.pause(3)
     plt.close()
 
     """
@@ -113,7 +113,7 @@ if __name__ == "__main__":
     plt.tight_layout()
     plt.savefig("histogram_outliers_3std.png")
     plt.show(block=False)
-    plt.pause(5)
+    plt.pause(3)
     plt.close()
 
     """

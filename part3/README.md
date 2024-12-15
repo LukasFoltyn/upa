@@ -7,12 +7,13 @@ This file contains the documentation for the 3rd project in the Data Storage and
 ## Directory Structure
 The `run.sh` script implements our data preparation pipeline. Multiple python scripts are called from there generating various plots and a `run_output.txt` textual analysis. The initial data is stored in `data.tsv` (copied from the 1st project). Each python script that modifies the data creates a new file as follows:
 * `preprocessing.py` -> `data_cleaned.tsv`,
-* `outliers.py` -> `data_cleaned_no_outlier.tsv`,
+* `outliers_removal.py` -> `data_cleaned_no_outlier.tsv`,
 * `missing_value_imputation.py` does not produce any new files, because there are no missing values in the data,
-* `correlation_analysis.py`, `value_analysis.py` also do not produce any new files, they only generate plots.
-* `prepare_for_training.py` -> `numerical_dataset.tsv`, `categorical_dataset.tsv`.
+* `value_analysis.py` does not produce any new files, it only generate plots,
+* `correlation_analysis.py` -> `data_cleaned_no_outliers_no_power_kW.tsv`,
+* `training_preparation.py` -> `numerical_dataset.tsv`, `categorical_dataset.tsv`.
 
-All the outputs including produced plots are included in the submitted archive. To replicate the results, simply run the `run.sh` script (all plots will be shown for 5 seconds).
+All the outputs including produced plots are included in the submitted archive. To replicate the results, simply run the `run.sh` script (all plots will be shown for 3 seconds).
 
 ## Preprocessing
 The data we are looking into in this homework comes from car dealership website [AutoScout24](https://www.autoscout24.com/).
@@ -51,7 +52,7 @@ The final structure of the data for analysis is as follows:
 ```
 attribute name        |   data type  | example
 ---------------------------------------------------------------------
-price                 |    int       | 6500
+price eur             |    int       | 6500
 manufacturer          |    string    | BMW
 fuel type             |    string    | Gasoline
 gearbox               |    string    | Manual
@@ -64,13 +65,15 @@ location              |    string    | DE
 ```
 
 ## Outliers Removal
-The `outliers.py` first analyzes outliers by different metrics (IQR, 2 standard deviations, 3 standard deviations) and then removes them from according to the 3 standard deviations metric. We have opted for this metric because our dataset is not large enough to remove unnecessary many data points. The following plots depict how many values would be removed by each metric:
+The `outliers.py` first analyzes outliers by different metrics (IQR, 2 standard deviations, 3 standard deviations). The following plots depict how many values would be removed by each metric:
 * 1.5 IQR metric - data points below the lower whisker and above the upper whisker would be removed:  
   ![1.5 IQR](boxplot_outliers_1.5IQR.png)
 * 2 standard deviations metric - data points outside the red dashed lines would be removed:  
   ![2 standard deviations](histogram_outliers_2std.png)
 * 3 standard deviations metric - data points outside the red dashed lines would be removed:
   ![3 standard deviations](histogram_outliers_3std.png)
+
+We have decided to remove outliers based on the 3 standard deviations metric. We have opted for this metric because our dataset is not large enough to remove unnecessary many data points, and, more importantly, the values in the tails do not seem to be accidental, i.e., they come from their respective distributions but are just more rare.
 
 ## Missing Value Imputation
 Our data do not have any missing values after removing the outliers. However, we have developed the `missing_value_imputation.py` script that would impute missing values using several techniques:
@@ -79,41 +82,8 @@ Our data do not have any missing values after removing the outliers. However, we
 * imputing missing numerical values with the median, see 'mileage' or 'first registration' imputation.
 * imputing missing numerical values using a linear regression model fitted on other highly correlated attributes, e.g., see the imputation of 'mileage' based on the 'first registration' attribute.
 
-## Correlation Analysis
-First, we have compute the correlations and associations with our target variable 'price eur'. These are the results:
-```
-Correlations with the target variable 'price':
-first registration    0.780712
-power HP              0.547851
-power kW              0.547347
-mileage              -0.476929
-```
-Correlations shown graphically using scatter plots:
-![scatter correlation](scatter_plot_correlations.png)
-
-```
-Associations with the target variable 'price':
-manufacturer    0.512607
-fuel type       0.375981
-gearbox         0.236548
-color           0.108976
-location        0.126775
-```
-
-Based on these results, we can divide the columns as follows:
-* Uncorrelated/unassociated (columns to potentially drop) columns: 'color', 'location'
-* Weakly correlated/associated columns: 'mileage', 'fuel type', 'gearbox'
-* Moderately correlated/associated columns: 'power HP', 'power kW', 'manufacturer'
-* Strongly correlated/associated columns: 'first registration'
-
-In many machine learning tasks removing the uncorrelated/unassociated columns can improve the performance of the model. However, in our case, we will keep all columns for the sake of the analysis.
-
-Second, we have computed the correlation matrix between the predictors.
-TODO describe the results
-
-
 ## Value Analysis
-To laverage the capabilities of the [pandas](https://pandas.pydata.org/) library, we can split the dataset into categorical and numerical attributes subsets on which we can apply `describe` function that provides us with the main descriptive characteristics for each attribute. We get following summary:
+To leverage the capabilities of the [pandas](https://pandas.pydata.org/) library, we can split the dataset into categorical and numerical attributes subsets on which we can apply `describe` function that provides us with the main descriptive characteristics for each attribute. We get following summary:
 
 ```
 ------- Value analysis of the numerical columns -------
@@ -139,16 +109,60 @@ freq             19        69      90     40       43
 
 To get even more detailed look into the distributions of given attributes and their values, we used histogram plots for both numerical and categorical attributes. The results can be seen in the figures below.
 
-![numerical](numerical_attributes_histograms.png)
+![numerical_hist](numerical_attributes_histograms.png)
+
+**TODO describe the plots**
+
+![numerical_violin](numerical_attributes_violin.png)
+
+**TODO describe the plots** (skewness?)
 
 ![categorical](categorical_attributes_histograms.png)
 
-## Prepare for Training
-- **Discretization of Continues Attributes**
+**TODO describe the plots**
 
+## Correlation Analysis
+First, we have compute the correlations and associations with our target variable 'price eur'. These are the results:
+```
+Correlations of numerical attributes with the target variable 'price':
+first registration    0.780712
+power HP              0.547851
+power kW              0.547347
+mileage              -0.476929
+```
+Correlations shown graphically using scatter plots:
+![scatter correlation](scatter_plot_correlations.png)
+
+It is evident from the scatter plots, we can imagine lines with slope values from the table above that would fit the scattered data, that all numerical attributes should be great indicators of the price, especially the 'first registration' attribute, which has the highest correlation with the 'price eur' column. 
+
+```
+Associations of categorical attributes with the target variable 'price':
+manufacturer    0.512607
+fuel type       0.375981
+gearbox         0.236548
+color           0.108976
+location        0.126775
+```
+
+The association values show that the 'manufacturer' attribute is the best indicator of the price among the categorical attributes. Maybe a bit surprisingly, the 'fuel type' attribute is also a reasonable indicator of the price. We, not experts in this field, would not expect as strong (although it is still quite weak) association between the 'fuel type' and the 'price eur' columns. 
+
+Based on these results, we can divide the columns as follows (using these bin ranges: [0.0, 0.2, 0.5, 0.7, 1.0]):
+* Uncorrelated/unassociated (columns to potentially drop) columns: 'color', 'location'
+* Weakly correlated/associated columns: 'mileage', 'fuel type', 'gearbox'
+* Moderately correlated/associated columns: 'power HP', 'power kW', 'manufacturer'
+* Strongly correlated/associated columns: 'first registration'
+
+In many machine learning tasks removing the uncorrelated/unassociated columns can improve the performance of the model. However, in our case, we will keep all columns for the sake of the analysis and further processing.
+
+Second, we have computed the correlation and association matrices between the predictors:
+![correlation matrix](correlation_association_heatmaps.png)
+
+We can clearly see that the 'power HP' and 'power kW' columns are perfectly correlated because they hold the same information only in different units. Therefore, we removed the 'power kW' column from the data as it is the less popular unit in the car industry. Unsurprising is also moderate correlation between the 'first registration' and 'mileage' columns, and between 'manufacturer' and 'power HP' columns. What might be unexpected is a weak correlation between 'manufacturer' and 'mileage'/'first registration' columns. Although, correlation does not imply causation, we can speculate that some manufacturers produce cars that are more durable.
+
+## Training Preparation
+- **Discretization of Continues Attributes**  
   To discretize the continuous attributes we used binning.
-  Based on some knowledge about cars and the distributions
-  of given attributes we hand picked the bin intervals and gave them some meaningful names. One of the examples can be price which started at 700 and went up to 35000 euros. The mean was around 7500 euros. Therefore we chose four categories:
+  Based on some knowledge about cars and the distributions of given attributes we hand picked the bin intervals and gave them some meaningful names. One of the examples can be the price which starts at 700 and goes up to 35000 euros. The mean is around 7500 euros. Therefore, we have chosen four categories:
 
   ```
   "price eur": (
@@ -158,8 +172,7 @@ To get even more detailed look into the distributions of given attributes and th
   ```
   where ``cheap`` represents bin $[0, 4000]$ and so on..
 
-- **Continuousization of Discrete Attributes and Normalization**
-  
+- **Continuousization of Discrete Attributes and Normalization**  
   All the categorical attributes were encoded with [LabelEncoder](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.LabelEncoder.html), which assigns to each unique label a number from range $[0, numCategories - 1]$. Ideally before feeding this data to our classifier, we would convert these indices to one-hot encoded vectors, which is a better representation, especially when the attributes are not ordinal. Following code shows example of such conversion for one categorical attribute.
 
   ```
@@ -179,5 +192,4 @@ To get even more detailed look into the distributions of given attributes and th
   ```
 
   To normalize numerical attributes into the range $[0, 1]$, we use a standard equation:
-
   $$x_n = {x_n - min(x_1, x_2, \dots, x_N) \over max(x_1, x_2, \dots, x_N) - min(x_1, x_2, \dots, x_N)}$$
