@@ -41,7 +41,7 @@ if __name__ == "__main__":
         axes[i // 2, i % 2].scatter(df[column], df["price eur"], alpha=0.5)
         axes[i // 2, i % 2].set_xlabel(column + unit)
         axes[i // 2, i % 2].set_ylabel("price eur")
-    figure.suptitle("Scatter plots correlation with the target variable 'price'")
+    figure.suptitle("Scatter plots correlation with the target variable 'price eur'")
     plt.tight_layout()
     plt.savefig("scatter_plot_correlations.png")
     plt.show(block=False)
